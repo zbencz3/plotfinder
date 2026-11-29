@@ -1,8 +1,9 @@
 import { BM25, Vectors, rrf } from "./search.js";
+import { FilmMap } from "./map.js";
 
 const TRANSFORMERS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 const $ = (id) => document.getElementById(id);
-const state = { meta: null, bm25: null, vectors: null, embed: null, manifest: null, modelPct: 0 };
+const state = { meta: null, bm25: null, vectors: null, embed: null, manifest: null, modelPct: 0, map: null };
 
 function setStatus(text, pct, ready = false) {
   $("status-text").textContent = text;
@@ -10,23 +11,39 @@ function setStatus(text, pct, ready = false) {
   $("status").classList.toggle("ready", ready);
 }
 
+// Data files are revalidated on every load (a cheap 304 when unchanged): GitHub Pages caches for
+// 10 minutes, and new code paired with a stale manifest breaks the page after a deploy.
+const NO_STALE = { cache: "no-cache" };
+
 async function fetchBytes(path) {
-  const r = await fetch(path);
+  const r = await fetch(path, NO_STALE);
   if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
   return r.arrayBuffer();
 }
 
 async function loadIndex() {
-  const manifest = state.manifest = await (await fetch("data/manifest.json")).json();
+  const manifest = state.manifest = await (await fetch("data/manifest.json", NO_STALE)).json();
   const [meta, terms, bm, vec] = await Promise.all([
-    fetch("data/meta.json").then((r) => r.json()),
-    fetch("data/terms.txt").then((r) => r.text()),
+    fetch("data/meta.json", NO_STALE).then((r) => r.json()),
+    fetch("data/terms.txt", NO_STALE).then((r) => r.text()),
     fetchBytes("data/bm25.bin"),
     fetchBytes("data/vectors.bin"),
   ]);
   state.meta = meta;
   state.bm25 = new BM25(terms.split("\n"), bm, manifest.films, manifest.bm25);
   state.vectors = new Vectors(vec, manifest.vectors);
+  fetchBytes("data/map.bin").then((bin) => {
+    const mm = manifest.map;
+    state.map = new FilmMap($("map"), bin, meta, mm.labels, (i) => {
+      $("map-cap").textContent = i < 0 ? "Drag to turn it. Tap a dot for its title."
+        : `${state.meta[i].t} (${state.meta[i].y}): ${state.meta[i].s}`;
+    });
+    if (state.lastHits) state.map.highlight(state.lastHits);
+    $("map-note").textContent = `Films with similar plots sit close together. Squashing 384 dimensions into 3 bends `
+      + `distances, though: of each film's 10 nearest neighbours, on average ${(mm.knn10_preserved * 10).toFixed(1)} `
+      + `stay among its 10 nearest on the map. Clusters are real; exact distances aren't. `
+      + `Your search results light up in red.`;
+  }).catch((e) => { $("map-note").textContent = `The map could not be loaded. (${e.name}: ${e.message})`; });
 }
 
 async function loadModel() {
@@ -61,6 +78,8 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
 
 function render({ hits, label, used }, mode) {
   const list = $("results");
+  state.lastHits = hits.map((x) => x[0]);
+  if (state.map) state.map.highlight(state.lastHits);
   if (!hits.length) { list.innerHTML = `<li class="empty">No film shares a word with that query. Try Semantic.</li>`; return; }
   list.innerHTML = hits.slice(0, 5).map(([i, s]) => {
     const f = state.meta[i];

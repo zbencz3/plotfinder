@@ -53,6 +53,7 @@ data/raw/films.jsonl.gz      Wikipedia Plot sections + revision ids (the snapsho
 site/data/meta.json          titles, years, snippets
 site/data/vectors.bin        int8 film vectors + per-vector scale
 site/data/bm25.bin, terms.txt  BM25 postings (varint-packed)
+site/data/map.bin            3D UMAP coordinates of the film vectors (for the map)
 build/faiss.index            the same vectors for the offline evaluation
 ```
 
@@ -68,6 +69,10 @@ build/faiss.index            the same vectors for the offline evaluation
   and JavaScript versions share test fixtures.
 - **Hybrid.** RRF: score = Σ 1/(k + rank) over the two top-100 lists, k = 30.
 - **BM25 parameters.** k1 = 0.9, b = 0.5, chosen on dev.
+- **The map.** The 5,000 film vectors projected to 3D with UMAP (cosine, seed 42) and drawn
+  as a rotating point cloud; search results light up on it. The build measures how much the
+  projection distorts: the share of each film's 10 nearest neighbours that stay among its 10
+  nearest on the map is stored in `site/data/manifest.json` and shown under the map.
 - **Browser parity.** `npm run parity` runs every eval query through the browser code
   (the int8 ONNX model, JS BM25 and fusion) in Node and writes [eval/parity.json](eval/parity.json),
   so the gap between the reported numbers and what the page does is measured too.
@@ -104,6 +109,8 @@ it checks the committed hash and refuses to run if a blind result already exists
   chosen on a small dev set; dev numbers are optimistic, which is why blind comes first.
 - **Hand-written queries.** 64 queries by one person, who knew the films. 30 blind
   queries give wide error bars: one query is 3.3 points of recall@5.
+- **The map is a sketch.** Three dimensions cannot hold 384; neighbourhoods survive only in
+  part, so the map shows clusters, not exact distances. Search never uses it.
 - **Plot summaries, not films.** Search only sees what Wikipedia's editors wrote.
 
 ## License and attribution

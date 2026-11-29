@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       # The unit tests and the README/site number check need neither torch nor the model.
-      - run: pip install pytest mwparserfromhell
+      - run: pip install pytest mwparserfromhell numpy scikit-learn
       - run: pytest -q
       - run: node --test site/tests/*.test.mjs
 

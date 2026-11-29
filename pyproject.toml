@@ -9,6 +9,7 @@ dependencies = [
   "numpy",
   "mwparserfromhell>=0.6",
   "requests",
+  "umap-learn>=0.6.0",
 ]
 
 [dependency-groups]

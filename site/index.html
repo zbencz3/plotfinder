@@ -44,6 +44,15 @@
   <ol id="results" class="results" aria-live="polite"></ol>
 </section>
 
+<section class="map" aria-labelledby="map-h">
+  <h2 id="map-h">The map: every film, placed by its embedding</h2>
+  <figure>
+    <canvas id="map" role="img" aria-label="3D point cloud of 5,000 films placed by plot similarity; search results are highlighted"></canvas>
+    <figcaption><span id="map-cap">Drag to turn it. Tap a dot for its title.</span>
+      <span id="map-note" class="map-note"></span></figcaption>
+  </figure>
+</section>
+
 <section class="eval" aria-labelledby="eval-h">
   <h2 id="eval-h">Does it work? Measured, not eyeballed.</h2>
   <p>I wrote <!-- num:total_queries -->64<!-- /num --> plot descriptions with their correct films before

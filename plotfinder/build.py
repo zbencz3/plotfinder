@@ -7,6 +7,7 @@ Writes site/data/ (shipped) and build/ (offline only: faiss.index, corpus_qids.j
   vectors.bin    int8 passage vectors | float32 per-vector scales | uint16 owning film
   bm25.bin       uint16 doc lengths, then per term: varint df, df x (varint doc gap, varint tf)
   terms.txt      the BM25 vocabulary, one term per line, same order as bm25.bin
+  map.bin        uint16 x, y, z per film: the 3D UMAP map of the film vectors
   manifest.json  model, parameters, byte offsets and sizes; the site reads its settings here
 """
 import json
@@ -14,9 +15,12 @@ import re
 from pathlib import Path
 
 import faiss
+import numpy as np
 
 from . import config
 from .corpus import load
+from .embed import dequantize
+from .projection import SEED, knn_preserved, project
 from .retrieval import Retriever
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -67,6 +71,20 @@ def export_vectors(ret: Retriever) -> dict:
     return {"count": n, "dim": dim, "scales_offset": n * dim, "owner_offset": n * dim + 4 * n}
 
 
+MAP_LABELS = 24
+
+
+def export_map(ret: Retriever, films: list[dict]) -> dict:
+    vecs = dequantize(ret.q8, ret.scale)
+    if len(vecs) != len(films):
+        raise SystemExit("the map needs one vector per film (CHUNKING = 'first' or 'mean')")
+    xyz = project(vecs, dims=3)
+    (SITE_DATA / "map.bin").write_bytes(np.rint(xyz * 65535).astype("<u2").tobytes())
+    famous = sorted(range(len(films)), key=lambda i: -films[i]["sitelinks"])[:MAP_LABELS]
+    return {"dims": 3, "method": f"UMAP, cosine, 15 neighbours, seed {SEED}",
+            "knn10_preserved": round(knn_preserved(vecs, xyz, k=10), 3), "labels": famous}
+
+
 def main() -> None:
     films = load()
     SITE_DATA.mkdir(parents=True, exist_ok=True)
@@ -85,6 +103,7 @@ def main() -> None:
         "vectors": export_vectors(ret),
         "bm25": export_bm25(ret),
         "rrf": {"k": config.RRF_K, "depth": config.RRF_DEPTH},
+        "map": export_map(ret, films),
     }
     manifest["bytes"] = {p.name: p.stat().st_size for p in sorted(SITE_DATA.iterdir()) if p.name != "manifest.json"}
     (SITE_DATA / "manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")

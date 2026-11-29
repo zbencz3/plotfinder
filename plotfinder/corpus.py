@@ -16,5 +16,5 @@ def load() -> list[dict]:
         for line in f:
             r = json.loads(line)
             films.append({"qid": r["qid"], "title": r["title"], "year": r["year"],
-                          "revid": r["revid"], "plot": clean_plot(r["plot_wikitext"])})
+                          "revid": r["revid"], "sitelinks": r["sitelinks"], "plot": clean_plot(r["plot_wikitext"])})
     return films

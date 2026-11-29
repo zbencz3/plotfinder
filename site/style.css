@@ -70,6 +70,12 @@ td.best { color: var(--accent); font-weight: 600; }
 .fail p { margin: .3rem 0 0; font-size: .98rem; }
 .fail .ranks { font: .78rem var(--mono); color: var(--muted); }
 
+.map figure { margin: 0; }
+#map { display: block; width: 100%; aspect-ratio: 1 / 1; max-height: 34rem; touch-action: none; cursor: grab;
+  background: radial-gradient(circle at 50% 45%, var(--card), transparent 70%); border: 1px solid var(--rule); }
+#map:active { cursor: grabbing; }
+.map figcaption { font: .8rem/1.45 var(--mono); margin-top: .5rem; min-height: 2.9em; }
+.map-note { display: block; color: var(--muted); font-family: var(--serif); font-size: .92rem; margin-top: .3rem; }
 .rankviz { margin: 1rem 0 0; --kw: #2f5f9e; --se: #1f8a63; --hy: #c8402a; }
 .rankviz figcaption { font-size: .95rem; color: var(--muted); margin-bottom: .6rem; }
 .legend { display: flex; gap: 1.2rem; font: .78rem var(--mono); margin: 0 0 .5rem; }
