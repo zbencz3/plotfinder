@@ -9,13 +9,14 @@ MODELS = {
                   "max_tokens": 512},
 }
 
-# Chosen configuration (filled in from dev tuning).
-MODEL = "minilm"
-CHUNKING = "passages"      # "first": one vector from the start of the plot (truncated)
+# Chosen on the dev set (eval/tuning.json). Rule, fixed before tuning: best hybrid recall@5,
+# then hybrid MRR, then fewer shipped vectors. bge-small + first 512 tokens won on all three.
+MODEL = "bge-small"
+CHUNKING = "first"         # "first": one vector from the start of the plot (truncated)
                            # "passages": one vector per passage, film score = best passage
                            # "mean": passage vectors averaged into one vector per film
-BM25_K1 = 1.2
-BM25_B = 0.75
-RRF_K = 60
+BM25_K1 = 0.9
+BM25_B = 0.5
+RRF_K = 30
 RRF_DEPTH = 100
 SNIPPET_CHARS = 220
