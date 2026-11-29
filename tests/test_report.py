@@ -46,3 +46,18 @@ def test_render_fills_regions():
     assert "Jaws (blind; keyword #1, semantic not in top 100, hybrid #3). because" in out
     assert "old" not in out
     assert re.search(r"\| Keyword \(BM25\) \| \*\*0\.25\*\*", report.render("<!-- results:table --><!-- /results:table -->", res, fails, True))
+
+
+def test_chart_scale_and_rows():
+    assert report.rank_x(1) == 4.0
+    assert report.rank_x(100) == 84.0
+    assert report.rank_x(10) == 44.0
+    assert report.rank_x(None) > report.rank_x(100)  # a miss sits right of every rank
+    q = lambda i, r: {"id": f"blind-{i}", "query": f"q{i}", "answers": ["Jaws (film)"],
+                      "rank": {"keyword": r[0], "semantic": r[1], "hybrid": r[2]}}
+    res = {"blind": {"queries": [q(1, (1, 1, 1)), q(2, (1, None, 3)), q(3, (2, 1, 1))]}}
+    out = report.html_chart(res)
+    assert out.count("<li tabindex=0") == 2          # only queries where the methods disagree
+    assert "The other 1 blind queries" in out
+    assert out.index("q3") < out.index("q2")          # sorted by hybrid rank
+    assert "semantic not in top 100" in out

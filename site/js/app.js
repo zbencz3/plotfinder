@@ -88,6 +88,16 @@ $("form").addEventListener("submit", (e) => { e.preventDefault(); run(); });
 document.querySelectorAll("input[name=mode]").forEach((r) => r.addEventListener("change", run));
 document.querySelectorAll(".ex").forEach((b) => b.addEventListener("click", () => { $("q").value = b.textContent; run(); }));
 
+// Rank chart: tap/hover/focus a row to show its query and ranks under the chart.
+document.querySelectorAll(".rankviz .rows li").forEach((li) => {
+  const show = () => {
+    document.querySelectorAll(".rankviz .rows li.on").forEach((x) => x.classList.remove("on"));
+    li.classList.add("on");
+    $("viz-cap").textContent = li.dataset.cap;
+  };
+  ["mouseenter", "focus", "click"].forEach((ev) => li.addEventListener(ev, show));
+});
+
 const params = new URLSearchParams(location.search);
 if (params.get("q")) $("q").value = params.get("q");
 const m = document.querySelector(`input[name=mode][value="${params.get("mode")}"]`);

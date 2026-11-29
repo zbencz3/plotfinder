@@ -109,6 +109,47 @@ def display(title: str) -> str:
     return re.sub(r" \((?:\d{4} )?(?:[\w-]+ )?film\)$", "", title)
 
 
+SHAPES = {"keyword": "sq", "semantic": "ci", "hybrid": "di"}
+TICKS = (1, 3, 10, 30, 100)
+
+
+def rank_x(rank) -> float:
+    """Horizontal position in % of the strip: log scale 1..100, misses (>100) in their own column."""
+    import math
+    return 95.0 if rank is None else 4.0 + 80.0 * math.log10(rank) / 2
+
+
+def html_chart(res: dict) -> str:
+    """Rank of the right film for each blind query where the methods disagree."""
+    rows = [q for q in res["blind"]["queries"] if any(q["rank"][m] != 1 for m, _ in METHODS)]
+    rows.sort(key=lambda q: (q["rank"]["hybrid"] or 999, q["rank"]["semantic"] or 999, q["rank"]["keyword"] or 999))
+    n_same = len(res["blind"]["queries"]) - len(rows)
+    legend = "".join(f'<span><i class="mk {SHAPES[m]} m-{m}"></i>{label.split()[0]}</span>' for m, label in METHODS)
+    ticks = "".join(f'<span class=t{t} style="left:{rank_x(t):.1f}%">{t}</span>' for t in TICKS) + \
+        '<span class=miss style="left:100%">missed</span>'
+    band = f'<b class=top5 style="width:{rank_x(5.5):.1f}%"></b>'
+    out = []
+    for q in rows:
+        cap = (f"\u201c{q['query']}\u201d \u2192 {display(q['answers'][0])} \u00b7 " +
+               " \u00b7 ".join(f"{label.split()[0].lower()} {rank_text(q['rank'][m])}" for m, label in METHODS))
+        marks = "".join(f'<i class="mk {SHAPES[m]} m-{m}" style="left:{rank_x(q["rank"][m]):.1f}%"></i>' for m, _ in METHODS)
+        out.append(f'<li tabindex=0 data-cap="{html.escape(cap)}"><span class=lbl>{html.escape(display(q["answers"][0]))}</span>'
+                   f'<span class=strip>{band}{marks}</span></li>')
+    table = "".join(f"<tr><td>{html.escape(q['query'])}</td><td>{html.escape(display(q['answers'][0]))}</td>" +
+                    "".join(f"<td>{rank_text(q['rank'][m])}</td>" for m, _ in METHODS) + "</tr>"
+                    for q in res["blind"]["queries"])
+    return (f'<figure class=rankviz><figcaption>Rank of the right film, by method, for the {len(rows)} blind '
+            f'queries where the methods disagree. Further left is better; the shaded zone is the top five.</figcaption>'
+            f'<p class=legend>{legend}</p><ol class=rows>{"".join(out)}</ol>'
+            f'<p class=axis><span class=lbl></span><span class=ticks>{ticks}</span></p>'
+            f'<p class=same>The other {n_same} blind queries: all three methods rank the right film first.</p>'
+            f'<p id=viz-cap class=viz-cap aria-live=polite>Tap or hover a row to see the query.</p>'
+            f'<details><summary>Show as a table</summary><div class=table-wrap><table class=ranks-table><thead><tr>'
+            f'<th scope=col>Blind query</th><th scope=col>Film</th>'
+            + "".join(f"<th scope=col>{label.split()[0]}</th>" for _, label in METHODS) +
+            f'</tr></thead><tbody>{table}</tbody></table></div></details></figure>')
+
+
 def md_parity() -> str:
     path = ROOT / "eval" / "parity.json"
     if not path.exists():
@@ -131,7 +172,7 @@ def md_parity() -> str:
 
 
 def render(text: str, res: dict, fails: list[dict], markdown: bool) -> str:
-    blocks = {"parity": md_parity() if markdown else "","table": md_table(res) if markdown else html_table(res),
+    blocks = {"parity": md_parity() if markdown else "", "chart": "" if markdown else html_chart(res),"table": md_table(res) if markdown else html_table(res),
               "failures": md_failures(res, fails) if markdown else html_failures(res, fails)}
     for name, body in blocks.items():
         if not body:

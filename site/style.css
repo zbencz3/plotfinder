@@ -70,6 +70,34 @@ td.best { color: var(--accent); font-weight: 600; }
 .fail p { margin: .3rem 0 0; font-size: .98rem; }
 .fail .ranks { font: .78rem var(--mono); color: var(--muted); }
 
+.rankviz { margin: 1rem 0 0; --kw: #2f5f9e; --se: #1f8a63; --hy: #c8402a; }
+.rankviz figcaption { font-size: .95rem; color: var(--muted); margin-bottom: .6rem; }
+.legend { display: flex; gap: 1.2rem; font: .78rem var(--mono); margin: 0 0 .5rem; }
+.legend span { display: inline-flex; align-items: center; gap: .45rem; }
+.legend .mk { position: static; transform: none; }
+.legend .mk.di { transform: rotate(45deg) scale(.85); }
+.rankviz .rows { list-style: none; margin: 0; padding: 0; }
+.rankviz .rows li, .rankviz .axis { display: grid; grid-template-columns: minmax(6.5rem, 30%) 1fr; gap: .7rem; align-items: center; }
+.rankviz .rows li { height: 2rem; border-bottom: 1px solid var(--rule); cursor: pointer; outline: none; }
+.rankviz .rows li:hover, .rankviz .rows li:focus-visible, .rankviz .rows li.on { background: rgba(200,64,42,.07); }
+.rankviz .lbl { font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rankviz .strip { position: relative; height: 100%; }
+.rankviz .top5 { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(29,27,23,.06); }
+.mk { position: absolute; width: 9px; height: 9px; transform: translate(-50%, -50%); box-shadow: 0 0 0 2px var(--paper); }
+.rows .mk.sq { top: 25%; } .rows .mk.ci { top: 50%; } .rows .mk.di { top: 75%; }
+.mk.sq { border-radius: 2px; } .mk.ci { border-radius: 50%; }
+.rows .mk.di { transform: translate(-50%, -50%) rotate(45deg) scale(.85); }
+.m-keyword { background: var(--kw); } .m-semantic { background: var(--se); } .m-hybrid { background: var(--hy); }
+.rankviz .axis { margin: .3rem 0 0; }
+.rankviz .ticks { position: relative; height: 1.1rem; font: .7rem var(--mono); color: var(--muted); }
+.rankviz .ticks span { position: absolute; transform: translateX(-50%); }
+.rankviz .ticks span.miss { transform: translateX(-100%); }
+.rankviz .same { font-size: .95rem; margin: .8rem 0 .2rem; }
+.viz-cap { font: .8rem/1.45 var(--mono); color: var(--ink); min-height: 2.4em; margin: .2rem 0 .4rem; }
+.rankviz details summary { font: .78rem var(--mono); color: var(--muted); cursor: pointer; }
+.ranks-table td:first-child { text-align: left; font-family: var(--serif); min-width: 14rem; }
+.ranks-table td:nth-child(2) { text-align: left; }
+
 footer { margin-top: 4rem; padding-top: 1.2rem; padding-bottom: 3rem; border-top: 2px solid var(--ink); font-size: .95rem; }
 footer .small { font-size: .82rem; color: var(--muted); }
 @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -79,4 +107,7 @@ footer .small { font-size: .82rem; color: var(--muted); }
   .masthead { padding-top: 2.2rem; }
   .r-score { margin-left: 0; width: 100%; }
   th, td { padding: .45rem .2rem; font-size: .8rem; }
+  .rankviz .rows li, .rankviz .axis { grid-template-columns: 36% 1fr; gap: .5rem; }
+  .rankviz .lbl { font-size: .82rem; }
+  .rankviz .ticks .t100 { display: none; }
 }
