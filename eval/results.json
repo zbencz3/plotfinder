@@ -1,0 +1,2439 @@
+{
+ "generated": "2026-11-29T08:58:31Z",
+ "config": {
+  "MODEL": "bge-small",
+  "CHUNKING": "first",
+  "BM25_K1": 0.9,
+  "BM25_B": 0.5,
+  "RRF_K": 30,
+  "RRF_DEPTH": 100
+ },
+ "films": 5000,
+ "vectors": 5000,
+ "blind_sha256": "1c08bee89a8a42b37a53c1b1f25622d0e5f38dacc66deb7a527cc282096ec639",
+ "dev": {
+  "metrics": {
+   "keyword": {
+    "recall@5": 0.8823529411764706,
+    "mrr": 0.8019117647058823,
+    "n": 34
+   },
+   "semantic": {
+    "recall@5": 0.7352941176470589,
+    "mrr": 0.6416922538246068,
+    "n": 34
+   },
+   "hybrid": {
+    "recall@5": 0.9411764705882353,
+    "mrr": 0.8465996279934899,
+    "n": 34
+   }
+  },
+  "by_type": {
+   "descriptive": {
+    "keyword": {
+     "recall@5": 0.8461538461538461,
+     "mrr": 0.7409615384615384,
+     "n": 26
+    },
+    "semantic": {
+     "recall@5": 0.7692307692307693,
+     "mrr": 0.6397312623274162,
+     "n": 26
+    },
+    "hybrid": {
+     "recall@5": 0.9230769230769231,
+     "mrr": 0.8301687442991791,
+     "n": 26
+    }
+   },
+   "keyword": {
+    "keyword": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "semantic": {
+     "recall@5": 0.625,
+     "mrr": 0.6480654761904762,
+     "n": 8
+    },
+    "hybrid": {
+     "recall@5": 1.0,
+     "mrr": 0.9,
+     "n": 8
+    }
+   }
+  },
+  "queries": [
+   {
+    "id": "dev-01",
+    "type": "descriptive",
+    "query": "cop goes undercover in a gang while a gangster's mole works inside the police",
+    "answers": [
+     "The Departed",
+     "Infernal Affairs"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Infernal Affairs",
+      "The Departed",
+      "Year of the Dragon (1985 film)",
+      "Street Kings",
+      "Rumble in the Bronx"
+     ],
+     "semantic": [
+      "Infernal Affairs",
+      "Police Academy 2: Their First Assignment",
+      "Investigation of a Citizen Above Suspicion",
+      "The Departed",
+      "Elite Squad"
+     ],
+     "hybrid": [
+      "Infernal Affairs",
+      "The Departed",
+      "Gangster Squad (film)",
+      "Street Kings",
+      "Police Academy 2: Their First Assignment"
+     ]
+    }
+   },
+   {
+    "id": "dev-02",
+    "type": "descriptive",
+    "query": "heist goes wrong and the crooks suspect one of them is an undercover cop",
+    "answers": [
+     "Reservoir Dogs"
+    ],
+    "rank": {
+     "keyword": 25,
+     "semantic": 40,
+     "hybrid": 11
+    },
+    "top5": {
+     "keyword": [
+      "Dhoom 2",
+      "Baby Driver",
+      "Gentlemen of Fortune",
+      "Big Deal on Madonna Street",
+      "The Town (2010 film)"
+     ],
+     "semantic": [
+      "Showtime (film)",
+      "Big Deal on Madonna Street",
+      "Identity Thief",
+      "The Thomas Crown Affair (1968 film)",
+      "Triple 9"
+     ],
+     "hybrid": [
+      "Big Deal on Madonna Street",
+      "Blue Streak (film)",
+      "Triple 9",
+      "Den of Thieves (film)",
+      "Miami Vice (film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-03",
+    "type": "descriptive",
+    "query": "child psychologist treats a boy who says he sees dead people",
+    "answers": [
+     "The Sixth Sense"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "The Sixth Sense",
+      "In a Better World",
+      "The Danish Girl (film)",
+      "Hamnet (film)",
+      "Righteous Kill"
+     ],
+     "semantic": [
+      "The Sixth Sense",
+      "The Cell (film)",
+      "Color of Night",
+      "Peeping Tom (1960 film)",
+      "Sling Blade"
+     ],
+     "hybrid": [
+      "The Sixth Sense",
+      "Peeping Tom (1960 film)",
+      "Righteous Kill",
+      "The Woman in the Window (2021 film)",
+      "Halloween (2007 film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-04",
+    "type": "descriptive",
+    "query": "boy hides a stranded alien from the government and helps him get home",
+    "answers": [
+     "E.T. the Extra-Terrestrial"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "E.T. the Extra-Terrestrial",
+      "A Quiet Place Part II",
+      "Valerian and the City of a Thousand Planets",
+      "Zathura: A Space Adventure",
+      "The Darkest Hour (film)"
+     ],
+     "semantic": [
+      "E.T. the Extra-Terrestrial",
+      "I Am Number Four (film)",
+      "Home Alone 3",
+      "Loveless (film)",
+      "Predator (film)"
+     ],
+     "hybrid": [
+      "E.T. the Extra-Terrestrial",
+      "District 9",
+      "PK (film)",
+      "A Quiet Place Part II",
+      "The Darkest Hour (film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-05",
+    "type": "descriptive",
+    "query": "two rival stage magicians in Victorian London sabotage each other's tricks",
+    "answers": [
+     "The Prestige"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "The Prestige",
+      "Now You See Me (film)",
+      "The Illusionist (2006 film)",
+      "Nanny McPhee",
+      "The Elephant Man (1980 film)"
+     ],
+     "semantic": [
+      "The Prestige",
+      "The Illusionist (2006 film)",
+      "Limelight (1952 film)",
+      "Magic in the Moonlight",
+      "The Magician (1958 film)"
+     ],
+     "hybrid": [
+      "The Prestige",
+      "The Illusionist (2006 film)",
+      "The Curse of the Jade Scorpion",
+      "Dr. Jekyll and Mr. Hyde (1931 film)",
+      "The Elephant Man (1980 film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-06",
+    "type": "descriptive",
+    "query": "free black violinist from New York is kidnapped and sold into slavery",
+    "answers": [
+     "12 Years a Slave (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "12 Years a Slave (film)",
+      "Cutthroat Island",
+      "Rambo: Last Blood",
+      "Manderlay",
+      "Mongol (film)"
+     ],
+     "semantic": [
+      "12 Years a Slave (film)",
+      "Music of the Heart",
+      "The Cotton Club (film)",
+      "Amistad (film)",
+      "The Birth of a Nation (2016 film)"
+     ],
+     "hybrid": [
+      "12 Years a Slave (film)",
+      "Music of the Heart",
+      "Manderlay",
+      "Amistad (film)",
+      "Cutthroat Island"
+     ]
+    }
+   },
+   {
+    "id": "dev-07",
+    "type": "descriptive",
+    "query": "German bounty hunter frees a slave and they set out to rescue his wife from a plantation",
+    "answers": [
+     "Django Unchained"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Django Unchained",
+      "Mutiny on the Bounty (1962 film)",
+      "12 Years a Slave (film)",
+      "Manderlay",
+      "Abraham Lincoln: Vampire Hunter"
+     ],
+     "semantic": [
+      "Django Unchained",
+      "Nowhere in Africa",
+      "Two Arabian Knights",
+      "Manderlay",
+      "12 Years a Slave (film)"
+     ],
+     "hybrid": [
+      "Django Unchained",
+      "12 Years a Slave (film)",
+      "Manderlay",
+      "The Birth of a Nation (2016 film)",
+      "Abraham Lincoln: Vampire Hunter"
+     ]
+    }
+   },
+   {
+    "id": "dev-08",
+    "type": "descriptive",
+    "query": "lonely hitman takes in a 12-year-old girl after a corrupt cop kills her family",
+    "answers": [
+     "Léon: The Professional"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Léon: The Professional",
+      "Run All Night (film)",
+      "Sin City (film)",
+      "Bullet to the Head",
+      "The Commuter (film)"
+     ],
+     "semantic": [
+      "Léon: The Professional",
+      "Run All Night (film)",
+      "Four Brothers (film)",
+      "Hitman (2007 film)",
+      "No Country for Old Men"
+     ],
+     "hybrid": [
+      "Léon: The Professional",
+      "Run All Night (film)",
+      "Bullet to the Head",
+      "Sudden Impact",
+      "Four Brothers (film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-09",
+    "type": "descriptive",
+    "query": "aging crime boss passes the family business to his reluctant youngest son",
+    "answers": [
+     "The Godfather"
+    ],
+    "rank": {
+     "keyword": 8,
+     "semantic": 30,
+     "hybrid": 5
+    },
+    "top5": {
+     "keyword": [
+      "Donnie Brasco (film)",
+      "Pulp Fiction",
+      "Old (film)",
+      "Sin City (film)",
+      "Sinister (film)"
+     ],
+     "semantic": [
+      "Live by Night (film)",
+      "Character (film)",
+      "Four Brothers (film)",
+      "Parenthood (film)",
+      "Goodfellas"
+     ],
+     "hybrid": [
+      "Donnie Brasco (film)",
+      "Four Brothers (film)",
+      "The Godfather Part II",
+      "Lord of War",
+      "The Godfather"
+     ]
+    }
+   },
+   {
+    "id": "dev-10",
+    "type": "descriptive",
+    "query": "family looks after an empty mountain hotel for the winter and the father goes insane",
+    "answers": [
+     "The Shining (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "The Shining (film)",
+      "Seven Brides for Seven Brothers",
+      "The Impossible (2012 film)",
+      "Amarcord",
+      "In the Mood for Love"
+     ],
+     "semantic": [
+      "The Shining (film)",
+      "Vacancy (film)",
+      "Teorema",
+      "Antichrist (film)",
+      "Home Alone"
+     ],
+     "hybrid": [
+      "The Shining (film)",
+      "The Impossible (2012 film)",
+      "The Amityville Horror (2005 film)",
+      "The Horse Whisperer (film)",
+      "Seven Brides for Seven Brothers"
+     ]
+    }
+   },
+   {
+    "id": "dev-11",
+    "type": "descriptive",
+    "query": "teenager goes back in time by accident and has to make his parents fall in love",
+    "answers": [
+     "Back to the Future"
+    ],
+    "rank": {
+     "keyword": 3,
+     "semantic": 2,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Mr. Nobody (film)",
+      "Five Feet Apart",
+      "Back to the Future",
+      "Click (2006 film)",
+      "Romeo and Juliet (1968 film)"
+     ],
+     "semantic": [
+      "The Time Traveler's Wife (film)",
+      "Back to the Future",
+      "The Butterfly Effect",
+      "Beginners",
+      "Call Me by Your Name (film)"
+     ],
+     "hybrid": [
+      "Back to the Future",
+      "Mr. Nobody (film)",
+      "Rebel Without a Cause",
+      "Splendor in the Grass",
+      "The Virgin Suicides (film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-12",
+    "type": "descriptive",
+    "query": "thieves sneak into a businessman's dreams to plant an idea",
+    "answers": [
+     "Inception"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Inception",
+      "Little Shop of Horrors (film)",
+      "National Security (2003 film)",
+      "Shaolin Soccer",
+      "Minions (film)"
+     ],
+     "semantic": [
+      "Inception",
+      "The Holy Mountain (1973 film)",
+      "The Thomas Crown Affair (1968 film)",
+      "Following",
+      "The Promised Land (1975 film)"
+     ],
+     "hybrid": [
+      "Inception",
+      "The Score (2001 film)",
+      "Layer Cake (film)",
+      "The Pink Panther 2",
+      "The Holy Mountain (1973 film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-13",
+    "type": "descriptive",
+    "query": "grumpy old widower ties thousands of balloons to his house and flies off with a boy scout",
+    "answers": [
+     "Up (2009 film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 13,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Up (2009 film)",
+      "The Pacifier",
+      "Waterworld",
+      "The Kite Runner (film)",
+      "Kiki's Delivery Service"
+     ],
+     "semantic": [
+      "Mr. Holmes",
+      "Vacation (2015 film)",
+      "A Man Called Otto",
+      "Cat on a Hot Tin Roof (1958 film)",
+      "Capture the Flag (film)"
+     ],
+     "hybrid": [
+      "Up (2009 film)",
+      "A Man Called Otto",
+      "Moonrise Kingdom",
+      "Indiana Jones and the Last Crusade",
+      "Mr. Holmes"
+     ]
+    }
+   },
+   {
+    "id": "dev-14",
+    "type": "descriptive",
+    "query": "squad goes behind enemy lines after D-Day to bring one paratrooper home",
+    "answers": [
+     "Saving Private Ryan"
+    ],
+    "rank": {
+     "keyword": null,
+     "semantic": 8,
+     "hybrid": 23
+    },
+    "top5": {
+     "keyword": [
+      "A Bridge Too Far (film)",
+      "The Dawns Here Are Quiet (1972 film)",
+      "Cross of Iron",
+      "The 5th Wave (film)",
+      "The Hunger Games: Mockingjay – Part 2"
+     ],
+     "semantic": [
+      "A Bridge Too Far (film)",
+      "1917 (2019 film)",
+      "The Longest Day (film)",
+      "Valkyrie (film)",
+      "Jarhead (film)"
+     ],
+     "hybrid": [
+      "A Bridge Too Far (film)",
+      "Cross of Iron",
+      "Battleground (film)",
+      "The Dawns Here Are Quiet (1972 film)",
+      "Full Metal Jacket"
+     ]
+    }
+   },
+   {
+    "id": "dev-15",
+    "type": "descriptive",
+    "query": "insomniac office worker and a soap salesman start secret bare-knuckle brawls",
+    "answers": [
+     "Fight Club"
+    ],
+    "rank": {
+     "keyword": 2,
+     "semantic": 5,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Gangster Squad (film)",
+      "Fight Club",
+      "Sonic the Hedgehog 2 (film)",
+      "Punisher: War Zone",
+      "As Good as It Gets"
+     ],
+     "semantic": [
+      "After Hours (film)",
+      "The 40-Year-Old Virgin",
+      "What Women Want",
+      "Office Space",
+      "Fight Club"
+     ],
+     "hybrid": [
+      "Fight Club",
+      "The Shop Around the Corner",
+      "Jingle All the Way",
+      "Double Indemnity",
+      "Take the Money and Run (film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-16",
+    "type": "descriptive",
+    "query": "assassin who stopped working is pulled back in when gangsters kill the puppy his late wife gave him",
+    "answers": [
+     "John Wick (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 2,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "John Wick (film)",
+      "War (2007 film)",
+      "The Amazing Spider-Man 2",
+      "102 Dalmatians",
+      "The American Friend"
+     ],
+     "semantic": [
+      "La Femme Nikita (film)",
+      "John Wick (film)",
+      "Accattone",
+      "Bangkok Dangerous (2008 film)",
+      "Borsalino (film)"
+     ],
+     "hybrid": [
+      "John Wick (film)",
+      "102 Dalmatians",
+      "Borsalino (film)",
+      "Out for Justice",
+      "The Secret in Their Eyes"
+     ]
+    }
+   },
+   {
+    "id": "dev-17",
+    "type": "descriptive",
+    "query": "banker wrongly jailed for murdering his wife escapes through a tunnel after decades",
+    "answers": [
+     "The Shawshank Redemption"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "The Shawshank Redemption",
+      "Mamma Mia! (film)",
+      "Enemy of the State (film)",
+      "True Crime (1999 film)",
+      "Papillon (1973 film)"
+     ],
+     "semantic": [
+      "The Shawshank Redemption",
+      "Yol (film)",
+      "Martyrs (2008 film)",
+      "In the Name of the Father",
+      "The Night of the Hunter"
+     ],
+     "hybrid": [
+      "The Shawshank Redemption",
+      "The Frighteners",
+      "Law Abiding Citizen",
+      "Double Impact",
+      "We're No Angels (1989 film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-18",
+    "type": "descriptive",
+    "query": "two women on a weekend road trip become fugitives after one shoots a man",
+    "answers": [
+     "Thelma & Louise"
+    ],
+    "rank": {
+     "keyword": 10,
+     "semantic": 3,
+     "hybrid": 2
+    },
+    "top5": {
+     "keyword": [
+      "Rough Night",
+      "To Wong Foo, Thanks for Everything! Julie Newmar",
+      "King Solomon's Mines (1950 film)",
+      "Kalifornia",
+      "The Gods Must Be Crazy"
+     ],
+     "semantic": [
+      "Monster (2003 film)",
+      "Kalifornia",
+      "Thelma & Louise",
+      "Sunrise: A Song of Two Humans",
+      "The Little Things (2021 film)"
+     ],
+     "hybrid": [
+      "Kalifornia",
+      "Thelma & Louise",
+      "Bullitt",
+      "Monster (2003 film)",
+      "Rough Night"
+     ]
+    }
+   },
+   {
+    "id": "dev-19",
+    "type": "descriptive",
+    "query": "weatherman keeps waking up on the same day over and over",
+    "answers": [
+     "Groundhog Day (film)"
+    ],
+    "rank": {
+     "keyword": 3,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "The Weather Man",
+      "Ghosts of Girlfriends Past",
+      "Groundhog Day (film)",
+      "Wheels on Meals",
+      "Close (2022 film)"
+     ],
+     "semantic": [
+      "Groundhog Day (film)",
+      "The Day After Tomorrow",
+      "Garden State (film)",
+      "The Lighthouse (2019 film)",
+      "Evan Almighty"
+     ],
+     "hybrid": [
+      "Groundhog Day (film)",
+      "The Weather Man",
+      "Morning Glory (2010 film)",
+      "Twister (1996 film)",
+      "The Day After Tomorrow"
+     ]
+    }
+   },
+   {
+    "id": "dev-20",
+    "type": "descriptive",
+    "query": "hacker learns that humans are grown in pods by machines and reality is a simulation",
+    "answers": [
+     "The Matrix"
+    ],
+    "rank": {
+     "keyword": 3,
+     "semantic": 16,
+     "hybrid": 4
+    },
+    "top5": {
+     "keyword": [
+      "The Animatrix",
+      "The Matrix Resurrections",
+      "The Matrix",
+      "WarGames",
+      "The Thirteenth Floor"
+     ],
+     "semantic": [
+      "Gamer (2009 film)",
+      "The Thirteenth Floor",
+      "Sexmission",
+      "Ghost in the Shell (2017 film)",
+      "Idiocracy"
+     ],
+     "hybrid": [
+      "The Thirteenth Floor",
+      "WarGames",
+      "The Matrix Resurrections",
+      "The Matrix",
+      "They Live"
+     ]
+    }
+   },
+   {
+    "id": "dev-21",
+    "type": "descriptive",
+    "query": "man who can't form new memories tattoos clues on his body to find his wife's killer",
+    "answers": [
+     "Memento (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 13,
+     "hybrid": 2
+    },
+    "top5": {
+     "keyword": [
+      "Memento (film)",
+      "The Bounty Hunter (2010 film)",
+      "The Bone Collector",
+      "The Last Witch Hunter",
+      "Gothika"
+     ],
+     "semantic": [
+      "Seven Psychopaths",
+      "The Bone Collector",
+      "Nocturnal Animals",
+      "Righteous Kill",
+      "Antichrist (film)"
+     ],
+     "hybrid": [
+      "The Bone Collector",
+      "Memento (film)",
+      "The Frighteners",
+      "Seven Psychopaths",
+      "Deep Red"
+     ]
+    }
+   },
+   {
+    "id": "dev-22",
+    "type": "descriptive",
+    "query": "cloned dinosaurs break loose at an island theme park",
+    "answers": [
+     "Jurassic Park"
+    ],
+    "rank": {
+     "keyword": 2,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Jurassic World",
+      "Jurassic Park",
+      "The Lost World: Jurassic Park",
+      "Jurassic World: Fallen Kingdom",
+      "King Kong (1933 film)"
+     ],
+     "semantic": [
+      "Jurassic Park",
+      "Jurassic World",
+      "Jurassic World: Fallen Kingdom",
+      "The Lost World: Jurassic Park",
+      "Jurassic World Rebirth"
+     ],
+     "hybrid": [
+      "Jurassic Park",
+      "Jurassic World",
+      "The Lost World: Jurassic Park",
+      "Jurassic World: Fallen Kingdom",
+      "Jurassic World Rebirth"
+     ]
+    }
+   },
+   {
+    "id": "dev-23",
+    "type": "descriptive",
+    "query": "FBI trainee asks an imprisoned cannibal psychiatrist for help catching a serial killer",
+    "answers": [
+     "The Silence of the Lambs (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 2,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "The Silence of the Lambs (film)",
+      "Red Dragon (2002 film)",
+      "Manhunter (film)",
+      "Wrong Turn 3: Left for Dead",
+      "Blood Work (film)"
+     ],
+     "semantic": [
+      "Red Dragon (2002 film)",
+      "The Silence of the Lambs (film)",
+      "88 Minutes",
+      "Copycat (1995 film)",
+      "Escape from Alcatraz (film)"
+     ],
+     "hybrid": [
+      "The Silence of the Lambs (film)",
+      "Red Dragon (2002 film)",
+      "88 Minutes",
+      "Blood Work (film)",
+      "Manhunter (film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-24",
+    "type": "descriptive",
+    "query": "dog waits at the train station every day for years after his owner dies",
+    "answers": [
+     "Hachi: A Dog's Tale"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Hachi: A Dog's Tale",
+      "Safety Last!",
+      "Mirai (2018 film)",
+      "White Bim Black Ear",
+      "The Lake House (film)"
+     ],
+     "semantic": [
+      "Hachi: A Dog's Tale",
+      "A Man Called Ove (film)",
+      "Isle of Dogs (film)",
+      "White Bim Black Ear",
+      "Water for Elephants (film)"
+     ],
+     "hybrid": [
+      "Hachi: A Dog's Tale",
+      "White Bim Black Ear",
+      "Safety Last!",
+      "The Lake House (film)",
+      "Hugo (film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-25",
+    "type": "descriptive",
+    "query": "orphan boy finds out he is a wizard and goes to a magic boarding school",
+    "answers": [
+     "Harry Potter and the Philosopher's Stone (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 5,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Harry Potter and the Philosopher's Stone (film)",
+      "August Rush",
+      "Bedknobs and Broomsticks",
+      "The Sword in the Stone (1963 film)",
+      "Fantastic Beasts and Where to Find Them (film)"
+     ],
+     "semantic": [
+      "The Covenant (2006 film)",
+      "The House with a Clock in Its Walls (film)",
+      "Onward (film)",
+      "Taare Zameen Par",
+      "Harry Potter and the Philosopher's Stone (film)"
+     ],
+     "hybrid": [
+      "Harry Potter and the Philosopher's Stone (film)",
+      "Bedknobs and Broomsticks",
+      "Onward (film)",
+      "Taare Zameen Par",
+      "The Sword in the Stone (1963 film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-26",
+    "type": "descriptive",
+    "query": "lonely robot cleaning up a garbage-covered earth falls in love",
+    "answers": [
+     "WALL-E"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "WALL-E",
+      "Mars Needs Moms",
+      "G-Force (film)",
+      "The Day the Earth Stood Still",
+      "Astro Boy (film)"
+     ],
+     "semantic": [
+      "WALL-E",
+      "The Day the Earth Stood Still (2008 film)",
+      "Dodes'ka-den",
+      "A.I. Artificial Intelligence",
+      "They Live"
+     ],
+     "hybrid": [
+      "WALL-E",
+      "The Day the Earth Stood Still (2008 film)",
+      "A.I. Artificial Intelligence",
+      "The Adventures of Sharkboy and Lavagirl",
+      "9 (2009 animated film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-27",
+    "type": "keyword",
+    "query": "vibranium in Wakanda",
+    "answers": [
+     "Black Panther (film)",
+     "Black Panther: Wakanda Forever"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Black Panther (film)",
+      "Black Panther: Wakanda Forever",
+      "Avengers: Age of Ultron",
+      "Captain America: Civil War",
+      "Avengers: Infinity War"
+     ],
+     "semantic": [
+      "Black Panther (film)",
+      "Black Panther: Wakanda Forever",
+      "Deadpool (film)",
+      "Captain America: Civil War",
+      "Spider-Man: Far From Home"
+     ],
+     "hybrid": [
+      "Black Panther (film)",
+      "Black Panther: Wakanda Forever",
+      "Captain America: Civil War",
+      "Avengers: Age of Ultron",
+      "Captain America: The First Avenger"
+     ]
+    }
+   },
+   {
+    "id": "dev-28",
+    "type": "keyword",
+    "query": "Tony Montana builds a cocaine empire",
+    "answers": [
+     "Scarface (1983 film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Scarface (1983 film)",
+      "Ready or Not (2019 film)",
+      "Legends of the Fall",
+      "Badlands (film)",
+      "Léon: The Professional"
+     ],
+     "semantic": [
+      "Scarface (1983 film)",
+      "Gia",
+      "American Made (film)",
+      "Glass Onion: A Knives Out Mystery",
+      "Crank (film)"
+     ],
+     "hybrid": [
+      "Scarface (1983 film)",
+      "Lord of War",
+      "Cocaine Bear",
+      "Scarface (1932 film)",
+      "American Made (film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-29",
+    "type": "keyword",
+    "query": "Travis Bickle",
+    "answers": [
+     "Taxi Driver"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Taxi Driver",
+      "La Haine",
+      "Paris, Texas (film)",
+      "The Rundown",
+      "Lethal Weapon 3"
+     ],
+     "semantic": [
+      "Taxi Driver",
+      "3:10 to Yuma (2007 film)",
+      "Butch Cassidy and the Sundance Kid",
+      "American History X",
+      "Glass Onion: A Knives Out Mystery"
+     ],
+     "hybrid": [
+      "Taxi Driver",
+      "Paris, Texas (film)",
+      "Hostel: Part III",
+      "3:10 to Yuma (2007 film)",
+      "La Haine"
+     ]
+    }
+   },
+   {
+    "id": "dev-30",
+    "type": "keyword",
+    "query": "the one where everyone is terrified of Keyser Söze",
+    "answers": [
+     "The Usual Suspects"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 56,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "The Usual Suspects",
+      "Gate of Hell (film)",
+      "Goosebumps (film)",
+      "The Last Man on Earth (1964 film)",
+      "The Beach (film)"
+     ],
+     "semantic": [
+      "Let the Right One In (film)",
+      "Pawn Sacrifice",
+      "Munich (2005 film)",
+      "Five Nights at Freddy's (film)",
+      "Monsters, Inc."
+     ],
+     "hybrid": [
+      "The Usual Suspects",
+      "Jojo Rabbit",
+      "Let the Right One In (film)",
+      "Gate of Hell (film)",
+      "Pawn Sacrifice"
+     ]
+    }
+   },
+   {
+    "id": "dev-31",
+    "type": "keyword",
+    "query": "Patrick Bateman",
+    "answers": [
+     "American Psycho (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "American Psycho (film)",
+      "Challengers (film)",
+      "Gone Baby Gone",
+      "Manchester by the Sea (film)",
+      "Auntie Mame (film)"
+     ],
+     "semantic": [
+      "American Psycho (film)",
+      "Joker (2019 film)",
+      "Auntie Mame (film)",
+      "Full Metal Jacket",
+      "The Great Mouse Detective"
+     ],
+     "hybrid": [
+      "American Psycho (film)",
+      "Auntie Mame (film)",
+      "Gone Baby Gone",
+      "Joker (2019 film)",
+      "Challengers (film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-32",
+    "type": "keyword",
+    "query": "cop who hunts down rogue replicants",
+    "answers": [
+     "Blade Runner",
+     "Blade Runner 2049"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Blade Runner 2049",
+      "Blade Runner",
+      "War (2007 film)",
+      "The Warriors (film)",
+      "Mission: Impossible 2"
+     ],
+     "semantic": [
+      "Blade Runner 2049",
+      "Blade Runner",
+      "War (2007 film)",
+      "Investigation of a Citizen Above Suspicion",
+      "Bangkok Dangerous (2008 film)"
+     ],
+     "hybrid": [
+      "Blade Runner 2049",
+      "Blade Runner",
+      "War (2007 film)",
+      "Mission: Impossible (film)",
+      "Police Story (1985 film)"
+     ]
+    }
+   },
+   {
+    "id": "dev-33",
+    "type": "keyword",
+    "query": "Inigo Montoya hunts the six-fingered man",
+    "answers": [
+     "The Princess Bride"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": null,
+     "hybrid": 5
+    },
+    "top5": {
+     "keyword": [
+      "The Princess Bride",
+      "Birds of Prey (2020 film)",
+      "Miami Vice (film)",
+      "District 13",
+      "The Iron Horse (film)"
+     ],
+     "semantic": [
+      "The Gray Man (2022 film)",
+      "Investigation of a Citizen Above Suspicion",
+      "The Bounty (1984 film)",
+      "For a Few Dollars More",
+      "Donnie Brasco (film)"
+     ],
+     "hybrid": [
+      "The Gray Man (2022 film)",
+      "Mission: Impossible – Rogue Nation",
+      "The Bounty (1984 film)",
+      "Goodfellas",
+      "The Princess Bride"
+     ]
+    }
+   },
+   {
+    "id": "dev-34",
+    "type": "keyword",
+    "query": "Anton Chigurh and the coin toss",
+    "answers": [
+     "No Country for Old Men"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 6,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "No Country for Old Men",
+      "Only Angels Have Wings",
+      "Indecent Proposal",
+      "In a Better World",
+      "Night Watch (2004 film)"
+     ],
+     "semantic": [
+      "The Imitation Game",
+      "Shanghai Knights",
+      "Pawn Sacrifice",
+      "The Fall of the Roman Empire (film)",
+      "The Sting"
+     ],
+     "hybrid": [
+      "No Country for Old Men",
+      "The Imitation Game",
+      "Shanghai Knights",
+      "Only Angels Have Wings",
+      "Indecent Proposal"
+     ]
+    }
+   }
+  ]
+ },
+ "blind": {
+  "metrics": {
+   "keyword": {
+    "recall@5": 0.8666666666666667,
+    "mrr": 0.7686996336996337,
+    "n": 30
+   },
+   "semantic": {
+    "recall@5": 0.8333333333333334,
+    "mrr": 0.7571957671957672,
+    "n": 30
+   },
+   "hybrid": {
+    "recall@5": 0.9333333333333333,
+    "mrr": 0.8098822324628776,
+    "n": 30
+   }
+  },
+  "by_type": {
+   "descriptive": {
+    "keyword": {
+     "recall@5": 0.8181818181818182,
+     "mrr": 0.6845904095904096,
+     "n": 22
+    },
+    "semantic": {
+     "recall@5": 0.8181818181818182,
+     "mrr": 0.7295093795093796,
+     "n": 22
+    },
+    "hybrid": {
+     "recall@5": 0.9090909090909091,
+     "mrr": 0.7710515291160452,
+     "n": 22
+    }
+   },
+   "keyword": {
+    "keyword": {
+     "recall@5": 1.0,
+     "mrr": 1.0,
+     "n": 8
+    },
+    "semantic": {
+     "recall@5": 0.875,
+     "mrr": 0.8333333333333334,
+     "n": 8
+    },
+    "hybrid": {
+     "recall@5": 1.0,
+     "mrr": 0.9166666666666666,
+     "n": 8
+    }
+   }
+  },
+  "queries": [
+   {
+    "id": "blind-01",
+    "type": "descriptive",
+    "query": "clownfish dad crosses the ocean to find his son with the help of a forgetful fish",
+    "answers": [
+     "Finding Nemo"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 2,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Finding Nemo",
+      "Finding Dory",
+      "Moana (2026 film)",
+      "Moana (2016 film)",
+      "Pirates of the Caribbean: Dead Men Tell No Tales"
+     ],
+     "semantic": [
+      "Finding Dory",
+      "Finding Nemo",
+      "The Red Turtle",
+      "Shark Tale",
+      "Luca (2021 film)"
+     ],
+     "hybrid": [
+      "Finding Nemo",
+      "Finding Dory",
+      "The Old Man and the Sea (1958 film)",
+      "Ponyo",
+      "Captains Courageous (1937 film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-02",
+    "type": "descriptive",
+    "query": "lion cub runs away after his uncle kills his father, then returns to take back the kingdom",
+    "answers": [
+     "The Lion King",
+     "The Lion King (2019 film)"
+    ],
+    "rank": {
+     "keyword": 3,
+     "semantic": 2,
+     "hybrid": 3
+    },
+    "top5": {
+     "keyword": [
+      "Mufasa: The Lion King",
+      "The Lion King II: Simba's Pride",
+      "The Lion King",
+      "The Lion King (2019 film)",
+      "The Wiz (film)"
+     ],
+     "semantic": [
+      "Mufasa: The Lion King",
+      "The Lion King (2019 film)",
+      "The Lion King",
+      "The Lion King II: Simba's Pride",
+      "Kraven the Hunter (film)"
+     ],
+     "hybrid": [
+      "Mufasa: The Lion King",
+      "The Lion King II: Simba's Pride",
+      "The Lion King (2019 film)",
+      "The Lion King",
+      "The Bear (1988 film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-03",
+    "type": "descriptive",
+    "query": "astronaut left behind on mars grows potatoes to survive",
+    "answers": [
+     "The Martian (film)"
+    ],
+    "rank": {
+     "keyword": 4,
+     "semantic": 1,
+     "hybrid": 2
+    },
+    "top5": {
+     "keyword": [
+      "The Space Between Us (film)",
+      "Capricorn One",
+      "Mission to Mars",
+      "The Martian (film)",
+      "The Hills Have Eyes (1977 film)"
+     ],
+     "semantic": [
+      "The Martian (film)",
+      "The Space Between Us (film)",
+      "Moonfall (film)",
+      "First Man (film)",
+      "Capricorn One"
+     ],
+     "hybrid": [
+      "The Space Between Us (film)",
+      "The Martian (film)",
+      "Capricorn One",
+      "Mission to Mars",
+      "First Man (film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-04",
+    "type": "descriptive",
+    "query": "woman wakes up from a coma and hunts down the assassins who shot her at her wedding",
+    "answers": [
+     "Kill Bill: Volume 1"
+    ],
+    "rank": {
+     "keyword": 91,
+     "semantic": 1,
+     "hybrid": 4
+    },
+    "top5": {
+     "keyword": [
+      "Palm Springs (2020 film)",
+      "War (2007 film)",
+      "U.S. Marshals (film)",
+      "Hard to Kill",
+      "State of Play (film)"
+     ],
+     "semantic": [
+      "Kill Bill: Volume 1",
+      "Rec (film)",
+      "Kill Bill: Volume 2",
+      "La Femme Nikita (film)",
+      "Martyrs (2008 film)"
+     ],
+     "hybrid": [
+      "Palm Springs (2020 film)",
+      "Elektra (2005 film)",
+      "Hard to Kill",
+      "Kill Bill: Volume 1",
+      "Jigsaw (2017 film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-05",
+    "type": "descriptive",
+    "query": "guy slowly realizes his whole life is a reality TV show",
+    "answers": [
+     "The Truman Show"
+    ],
+    "rank": {
+     "keyword": null,
+     "semantic": 14,
+     "hybrid": 28
+    },
+    "top5": {
+     "keyword": [
+      "White Christmas (film)",
+      "Being There",
+      "The Addams Family (2019 film)",
+      "15 Minutes",
+      "The Croods"
+     ],
+     "semantic": [
+      "All That Jazz (film)",
+      "Network (1976 film)",
+      "Fun with Dick and Jane (2005 film)",
+      "The 40-Year-Old Virgin",
+      "Life or Something Like It"
+     ],
+     "hybrid": [
+      "Videodrome",
+      "Brüno",
+      "Funny People",
+      "The Gay Divorcee",
+      "All That Jazz (film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-06",
+    "type": "descriptive",
+    "query": "astronauts go through a wormhole to find a new planet because crops are dying on earth",
+    "answers": [
+     "Interstellar (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Interstellar (film)",
+      "Capricorn One",
+      "Beneath the Planet of the Apes",
+      "Stargate (film)",
+      "Race to Witch Mountain"
+     ],
+     "semantic": [
+      "Interstellar (film)",
+      "65 (film)",
+      "The Space Between Us (film)",
+      "Red Planet (film)",
+      "Silent Running"
+     ],
+     "hybrid": [
+      "Interstellar (film)",
+      "Capricorn One",
+      "Silent Running",
+      "The Space Between Us (film)",
+      "Planet 51"
+     ]
+    }
+   },
+   {
+    "id": "blind-07",
+    "type": "descriptive",
+    "query": "con artist poses as a pilot, a doctor and a lawyer while an FBI agent chases him",
+    "answers": [
+     "Catch Me If You Can"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 9,
+     "hybrid": 2
+    },
+    "top5": {
+     "keyword": [
+      "Catch Me If You Can",
+      "American Hustle",
+      "The Usual Suspects",
+      "To Live and Die in L.A. (film)",
+      "Dirty Rotten Scoundrels (film)"
+     ],
+     "semantic": [
+      "Investigation of a Citizen Above Suspicion",
+      "Matchstick Men",
+      "The Hustle (film)",
+      "The Eiger Sanction (film)",
+      "Above the Law (1988 film)"
+     ],
+     "hybrid": [
+      "Matchstick Men",
+      "Catch Me If You Can",
+      "The Hustle (film)",
+      "Dirty Rotten Scoundrels (film)",
+      "The Grifters (film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-08",
+    "type": "descriptive",
+    "query": "climber trapped alone in a canyon with his arm pinned under a boulder",
+    "answers": [
+     "127 Hours"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "127 Hours",
+      "Vertical Limit",
+      "Everest (2015 film)",
+      "World Trade Center (film)",
+      "The Eiger Sanction (film)"
+     ],
+     "semantic": [
+      "127 Hours",
+      "Vertical Limit",
+      "Everest (2015 film)",
+      "Cube (1997 film)",
+      "Wrong Turn (2003 film)"
+     ],
+     "hybrid": [
+      "127 Hours",
+      "Vertical Limit",
+      "Everest (2015 film)",
+      "Ice Age: The Meltdown",
+      "The Eiger Sanction (film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-09",
+    "type": "descriptive",
+    "query": "rat who dreams of cooking secretly controls a clumsy kitchen boy in a Paris restaurant",
+    "answers": [
+     "Ratatouille (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Ratatouille (film)",
+      "The Hundred-Foot Journey (film)",
+      "No Reservations (film)",
+      "Chef (2014 film)",
+      "Julie & Julia"
+     ],
+     "semantic": [
+      "Ratatouille (film)",
+      "Flushed Away",
+      "The Tale of Despereaux (film)",
+      "Hudson Hawk",
+      "No Reservations (film)"
+     ],
+     "hybrid": [
+      "Ratatouille (film)",
+      "No Reservations (film)",
+      "Flushed Away",
+      "Burnt (film)",
+      "The Tale of Despereaux (film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-10",
+    "type": "descriptive",
+    "query": "teenage boy stuck on a lifeboat in the Pacific with a Bengal tiger",
+    "answers": [
+     "Life of Pi (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 2,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Life of Pi (film)",
+      "Mowgli: Legend of the Jungle",
+      "The Jungle Book (1967 film)",
+      "The Jungle Book (2016 film)",
+      "The Hangover"
+     ],
+     "semantic": [
+      "The Red Turtle",
+      "Life of Pi (film)",
+      "Ek Tha Tiger",
+      "The Wild",
+      "The Jungle Book (1994 film)"
+     ],
+     "hybrid": [
+      "Life of Pi (film)",
+      "The Jungle Book (2016 film)",
+      "The Jungle Book (1994 film)",
+      "The Jungle Book (1967 film)",
+      "Rudyard Kipling's Jungle Book"
+     ]
+    }
+   },
+   {
+    "id": "blind-11",
+    "type": "descriptive",
+    "query": "scientists discover a comet will wipe out earth and nobody in power takes them seriously",
+    "answers": [
+     "Don't Look Up"
+    ],
+    "rank": {
+     "keyword": 2,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Venom (2018 film)",
+      "Don't Look Up",
+      "Flight of the Navigator",
+      "Iron Sky",
+      "Melancholia (2011 film)"
+     ],
+     "semantic": [
+      "Don't Look Up",
+      "Deep Impact (film)",
+      "Lost in Space (film)",
+      "Oblivion (2013 film)",
+      "The Wandering Earth"
+     ],
+     "hybrid": [
+      "Don't Look Up",
+      "Deep Impact (film)",
+      "Venom (2018 film)",
+      "Greenland (film)",
+      "Iron Sky"
+     ]
+    }
+   },
+   {
+    "id": "blind-12",
+    "type": "descriptive",
+    "query": "young getaway driver plays music nonstop to drown out his tinnitus",
+    "answers": [
+     "Baby Driver"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Baby Driver",
+      "Something's Gotta Give (film)",
+      "A Star Is Born (2018 film)",
+      "Drive (2011 film)",
+      "Taxi (1998 film)"
+     ],
+     "semantic": [
+      "Baby Driver",
+      "Round Midnight (film)",
+      "Blue Velvet (film)",
+      "Once (film)",
+      "Sound of Metal"
+     ],
+     "hybrid": [
+      "Baby Driver",
+      "Drive (2011 film)",
+      "A Star Is Born (2018 film)",
+      "Shine (film)",
+      "Begin Again (film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-13",
+    "type": "descriptive",
+    "query": "girl's parents get turned into pigs and she has to work at a bathhouse for spirits",
+    "answers": [
+     "Spirited Away"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 6,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Spirited Away",
+      "The Addams Family 2",
+      "Mirai (2018 film)",
+      "My Neighbor Totoro",
+      "M (1931 film)"
+     ],
+     "semantic": [
+      "Beasts of the Southern Wild",
+      "The Conjuring",
+      "Talk to Me (2022 film)",
+      "Annabelle (film)",
+      "Annabelle: Creation"
+     ],
+     "hybrid": [
+      "Spirited Away",
+      "My Neighbor Totoro",
+      "Annabelle Comes Home",
+      "Annabelle: Creation",
+      "Beauty and the Beast (1946 film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-14",
+    "type": "descriptive",
+    "query": "giant man-eating shark terrorizes a beach town and the police chief goes after it",
+    "answers": [
+     "Jaws (film)"
+    ],
+    "rank": {
+     "keyword": 2,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Jaws 2",
+      "Jaws (film)",
+      "The Meg",
+      "Jaws 3-D",
+      "The Shallows (film)"
+     ],
+     "semantic": [
+      "Jaws (film)",
+      "Jaws 2",
+      "Jaws: The Revenge",
+      "Deep Blue Sea (1999 film)",
+      "Jaws 3-D"
+     ],
+     "hybrid": [
+      "Jaws (film)",
+      "Jaws 2",
+      "Jaws: The Revenge",
+      "Jaws 3-D",
+      "The Shallows (film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-15",
+    "type": "descriptive",
+    "query": "cranky widower keeps trying to kill himself but his new neighbors keep interrupting",
+    "answers": [
+     "A Man Called Otto",
+     "A Man Called Ove (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "A Man Called Otto",
+      "A Man Called Ove (film)",
+      "Everything Is Illuminated (film)",
+      "Hud (1963 film)",
+      "The Jungle Book (1994 film)"
+     ],
+     "semantic": [
+      "A Man Called Otto",
+      "As Good as It Gets",
+      "A Man Called Ove (film)",
+      "Manchester by the Sea (film)",
+      "Seven Psychopaths"
+     ],
+     "hybrid": [
+      "A Man Called Otto",
+      "A Man Called Ove (film)",
+      "The Tenant (1976 film)",
+      "As Good as It Gets",
+      "Everything Is Illuminated (film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-16",
+    "type": "descriptive",
+    "query": "mute cleaning lady falls in love with an amphibian man held in a secret government lab",
+    "answers": [
+     "The Shape of Water"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "The Shape of Water",
+      "Hoppers (film)",
+      "Splash (film)",
+      "Excalibur (film)",
+      "The Predator (film)"
+     ],
+     "semantic": [
+      "The Shape of Water",
+      "Paulie (film)",
+      "The Curse of the Jade Scorpion",
+      "The Howling (film)",
+      "Godzilla (1998 film)"
+     ],
+     "hybrid": [
+      "The Shape of Water",
+      "Innerspace",
+      "Hoppers (film)",
+      "The Lady Eve",
+      "Paulie (film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-17",
+    "type": "descriptive",
+    "query": "lonely writer falls in love with the AI voice of his computer's operating system",
+    "answers": [
+     "Her (2013 film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Her (2013 film)",
+      "Passengers (2016 film)",
+      "Moonfall (film)",
+      "M3GAN 2.0",
+      "WarGames"
+     ],
+     "semantic": [
+      "Her (2013 film)",
+      "Ex Machina (film)",
+      "The Imitation Game",
+      "Steve Jobs (film)",
+      "Tron: Legacy"
+     ],
+     "hybrid": [
+      "Her (2013 film)",
+      "Tron: Legacy",
+      "Alphaville (film)",
+      "Stranger than Fiction (2006 film)",
+      "Anomalisa"
+     ]
+    }
+   },
+   {
+    "id": "blind-18",
+    "type": "descriptive",
+    "query": "toys come to life when nobody is watching and a cowboy doll gets jealous of a new space toy",
+    "answers": [
+     "Toy Story"
+    ],
+    "rank": {
+     "keyword": 9,
+     "semantic": 1,
+     "hybrid": 3
+    },
+    "top5": {
+     "keyword": [
+      "Toy Story 2",
+      "Mirai (2018 film)",
+      "The Lego Movie 2: The Second Part",
+      "Toy Story 4",
+      "Child's Play (1988 film)"
+     ],
+     "semantic": [
+      "Toy Story",
+      "Toy Story 4",
+      "UglyDolls",
+      "Toy Story 2",
+      "Toy Story 5"
+     ],
+     "hybrid": [
+      "Toy Story 2",
+      "Toy Story 4",
+      "Toy Story",
+      "UglyDolls",
+      "Toy Story 5"
+     ]
+    }
+   },
+   {
+    "id": "blind-19",
+    "type": "descriptive",
+    "query": "poor family cons their way into jobs with a rich household",
+    "answers": [
+     "Parasite (2019 film)"
+    ],
+    "rank": {
+     "keyword": 45,
+     "semantic": null,
+     "hybrid": 93
+    },
+    "top5": {
+     "keyword": [
+      "Mr. Deeds Goes to Town",
+      "The Lady Eve",
+      "Victoria & Abdul",
+      "The Addams Family (1991 film)",
+      "A Place in the Sun (1951 film)"
+     ],
+     "semantic": [
+      "A Separation",
+      "Shoplifters (film)",
+      "Spanglish (film)",
+      "Minari",
+      "English Vinglish"
+     ],
+     "hybrid": [
+      "Victoria & Abdul",
+      "A Separation",
+      "The Hustle (film)",
+      "The Man Who Knew Infinity",
+      "Richie Rich (film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-20",
+    "type": "descriptive",
+    "query": "hotel concierge is framed for murdering a rich old guest and escapes from prison with the lobby boy",
+    "answers": [
+     "The Grand Budapest Hotel"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 5,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "The Grand Budapest Hotel",
+      "Man on a Ledge",
+      "Amélie",
+      "Irma la Douce",
+      "National Lampoon's Vacation"
+     ],
+     "semantic": [
+      "Bad Times at the El Royale",
+      "American Psycho (film)",
+      "The Last Laugh (1924 film)",
+      "Murder by Death",
+      "The Grand Budapest Hotel"
+     ],
+     "hybrid": [
+      "The Grand Budapest Hotel",
+      "Man on a Ledge",
+      "The Last Laugh (1924 film)",
+      "Murder by Death",
+      "Carlito's Way"
+     ]
+    }
+   },
+   {
+    "id": "blind-21",
+    "type": "descriptive",
+    "query": "young jazz drummer pushed to his breaking point by an abusive conductor",
+    "answers": [
+     "Whiplash (2014 film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Whiplash (2014 film)",
+      "The Commuter (film)",
+      "The Expendables 3",
+      "Young and Innocent",
+      "Sweet and Lowdown"
+     ],
+     "semantic": [
+      "Whiplash (2014 film)",
+      "Round Midnight (film)",
+      "Deep Red",
+      "Sweet and Lowdown",
+      "Sound of Metal"
+     ],
+     "hybrid": [
+      "Whiplash (2014 film)",
+      "Sweet and Lowdown",
+      "Tár",
+      "The Jazz Singer",
+      "The Chorus (2004 film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-22",
+    "type": "descriptive",
+    "query": "secretary steals money from her boss, runs away and stops at a lonely motel run by a strange young man",
+    "answers": [
+     "Psycho (1960 film)",
+     "Psycho (1998 film)"
+    ],
+    "rank": {
+     "keyword": 3,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Elevator to the Gallows",
+      "Blue Valentine (film)",
+      "Psycho (1998 film)",
+      "Psycho (1960 film)",
+      "Days of Wine and Roses (film)"
+     ],
+     "semantic": [
+      "Psycho (1998 film)",
+      "Psycho (1960 film)",
+      "Bound (1996 film)",
+      "The Thomas Crown Affair (1968 film)",
+      "Entrapment (film)"
+     ],
+     "hybrid": [
+      "Psycho (1998 film)",
+      "Psycho (1960 film)",
+      "Monster (2003 film)",
+      "Bound (1996 film)",
+      "Run Lola Run"
+     ]
+    }
+   },
+   {
+    "id": "blind-23",
+    "type": "keyword",
+    "query": "newspaper tycoon whose last word is rosebud",
+    "answers": [
+     "Citizen Kane"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Citizen Kane",
+      "Born Yesterday (1950 film)",
+      "All the Money in the World",
+      "Wicker Park (film)",
+      "The Barefoot Contessa"
+     ],
+     "semantic": [
+      "Citizen Kane",
+      "Meet John Doe",
+      "Mr. Deeds Goes to Town",
+      "The Hudsucker Proxy",
+      "The Words (film)"
+     ],
+     "hybrid": [
+      "Citizen Kane",
+      "The Hudsucker Proxy",
+      "Meet John Doe",
+      "Born Yesterday (1950 film)",
+      "The Magnificent Seven (2016 film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-24",
+    "type": "keyword",
+    "query": "precogs predict murders before they happen",
+    "answers": [
+     "Minority Report"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Minority Report",
+      "Life or Something Like It",
+      "The Dead Pool",
+      "Groundhog Day (film)",
+      "Point Break (2015 film)"
+     ],
+     "semantic": [
+      "Minority Report",
+      "Looper (film)",
+      "Glass Onion: A Knives Out Mystery",
+      "From Hell (film)",
+      "In the Name of the Father"
+     ],
+     "hybrid": [
+      "Minority Report",
+      "The Story of Louis Pasteur",
+      "Looper (film)",
+      "Life or Something Like It",
+      "The Dead Pool"
+     ]
+    }
+   },
+   {
+    "id": "blind-25",
+    "type": "keyword",
+    "query": "Ripley on the Nostromo",
+    "answers": [
+     "Alien (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 6,
+     "hybrid": 3
+    },
+    "top5": {
+     "keyword": [
+      "Alien (film)",
+      "Aliens (film)",
+      "Alien 3",
+      "The American Friend",
+      "Alien Resurrection"
+     ],
+     "semantic": [
+      "Aliens (film)",
+      "The American Friend",
+      "Alien Resurrection",
+      "The Talented Mr. Ripley (film)",
+      "Alien 3"
+     ],
+     "hybrid": [
+      "Aliens (film)",
+      "The American Friend",
+      "Alien (film)",
+      "Alien 3",
+      "Alien Resurrection"
+     ]
+    }
+   },
+   {
+    "id": "blind-26",
+    "type": "keyword",
+    "query": "HAL 9000 and the monolith",
+    "answers": [
+     "2001: A Space Odyssey"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "2001: A Space Odyssey",
+      "2010: The Year We Make Contact",
+      "Shallow Hal",
+      "The King (2019 film)",
+      "Picnic (1955 film)"
+     ],
+     "semantic": [
+      "2001: A Space Odyssey",
+      "2010: The Year We Make Contact",
+      "Atlantis: The Lost Empire",
+      "9 (2009 animated film)",
+      "Dark Star (film)"
+     ],
+     "hybrid": [
+      "2001: A Space Odyssey",
+      "2010: The Year We Make Contact",
+      "Green Lantern (film)",
+      "WALL-E",
+      "Atlantis: The Lost Empire"
+     ]
+    }
+   },
+   {
+    "id": "blind-27",
+    "type": "keyword",
+    "query": "Imperator Furiosa escapes Immortan Joe",
+    "answers": [
+     "Mad Max: Fury Road",
+     "Furiosa: A Mad Max Saga"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 2,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Furiosa: A Mad Max Saga",
+      "Mad Max: Fury Road",
+      "Looper (film)",
+      "Sky Captain and the World of Tomorrow",
+      "Super 8 (2011 film)"
+     ],
+     "semantic": [
+      "Looper (film)",
+      "Furiosa: A Mad Max Saga",
+      "Fantômas (1964 film)",
+      "Rome, Open City",
+      "Mad Max: Fury Road"
+     ],
+     "hybrid": [
+      "Furiosa: A Mad Max Saga",
+      "Looper (film)",
+      "Mad Max: Fury Road",
+      "Bangkok Dangerous (2008 film)",
+      "Fantômas (1964 film)"
+     ]
+    }
+   },
+   {
+    "id": "blind-28",
+    "type": "keyword",
+    "query": "Rick's café in Casablanca and the letters of transit",
+    "answers": [
+     "Casablanca (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Casablanca (film)",
+      "The Mitchells vs. the Machines",
+      "Allied (film)",
+      "John Wick: Chapter 3 – Parabellum",
+      "Bird on a Wire (film)"
+     ],
+     "semantic": [
+      "Casablanca (film)",
+      "Paterson (film)",
+      "Bagdad Cafe",
+      "Hoffa (film)",
+      "Midnight in Paris"
+     ],
+     "hybrid": [
+      "Casablanca (film)",
+      "Paterson (film)",
+      "Bagdad Cafe",
+      "Bird on a Wire (film)",
+      "Midnight in Paris"
+     ]
+    }
+   },
+   {
+    "id": "blind-29",
+    "type": "keyword",
+    "query": "Atticus Finch defends a black man in court",
+    "answers": [
+     "To Kill a Mockingbird (film)"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "To Kill a Mockingbird (film)",
+      "Pompeii (film)",
+      "Hart's War",
+      "American Reunion",
+      "American Wedding"
+     ],
+     "semantic": [
+      "To Kill a Mockingbird (film)",
+      "The Hurricane (1999 film)",
+      "The Judge (2014 film)",
+      "Philadelphia (film)",
+      "A Time to Kill (1996 film)"
+     ],
+     "hybrid": [
+      "To Kill a Mockingbird (film)",
+      "...And Justice for All (film)",
+      "The Trial of the Chicago 7",
+      "Hart's War",
+      "American History X"
+     ]
+    }
+   },
+   {
+    "id": "blind-30",
+    "type": "keyword",
+    "query": "Hans Gruber takes hostages in Nakatomi Plaza",
+    "answers": [
+     "Die Hard"
+    ],
+    "rank": {
+     "keyword": 1,
+     "semantic": 1,
+     "hybrid": 1
+    },
+    "top5": {
+     "keyword": [
+      "Die Hard",
+      "Die Hard with a Vengeance",
+      "Re-Animator",
+      "Red 2 (film)",
+      "Romeo Must Die"
+     ],
+     "semantic": [
+      "Die Hard",
+      "The Baader Meinhof Complex",
+      "The Death of Stalin",
+      "The Pianist (2002 film)",
+      "The Lives of Others"
+     ],
+     "hybrid": [
+      "Die Hard",
+      "Die Hard with a Vengeance",
+      "Sophie Scholl – The Final Days",
+      "Black Book (film)",
+      "The Siege"
+     ]
+    }
+   }
+  ]
+ }
+}
