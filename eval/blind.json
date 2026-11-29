@@ -1,0 +1,340 @@
+[
+ {
+  "id": "blind-01",
+  "type": "descriptive",
+  "query": "clownfish dad crosses the ocean to find his son with the help of a forgetful fish",
+  "answers": [
+   "Finding Nemo"
+  ],
+  "answer_qids": [
+   "Q132863"
+  ]
+ },
+ {
+  "id": "blind-02",
+  "type": "descriptive",
+  "query": "lion cub runs away after his uncle kills his father, then returns to take back the kingdom",
+  "answers": [
+   "The Lion King",
+   "The Lion King (2019 film)"
+  ],
+  "answer_qids": [
+   "Q36479",
+   "Q27044293"
+  ]
+ },
+ {
+  "id": "blind-03",
+  "type": "descriptive",
+  "query": "astronaut left behind on mars grows potatoes to survive",
+  "answers": [
+   "The Martian (film)"
+  ],
+  "answer_qids": [
+   "Q18547944"
+  ]
+ },
+ {
+  "id": "blind-04",
+  "type": "descriptive",
+  "query": "woman wakes up from a coma and hunts down the assassins who shot her at her wedding",
+  "answers": [
+   "Kill Bill: Volume 1"
+  ],
+  "answer_qids": [
+   "Q165325"
+  ]
+ },
+ {
+  "id": "blind-05",
+  "type": "descriptive",
+  "query": "guy slowly realizes his whole life is a reality TV show",
+  "answers": [
+   "The Truman Show"
+  ],
+  "answer_qids": [
+   "Q214801"
+  ]
+ },
+ {
+  "id": "blind-06",
+  "type": "descriptive",
+  "query": "astronauts go through a wormhole to find a new planet because crops are dying on earth",
+  "answers": [
+   "Interstellar (film)"
+  ],
+  "answer_qids": [
+   "Q13417189"
+  ]
+ },
+ {
+  "id": "blind-07",
+  "type": "descriptive",
+  "query": "con artist poses as a pilot, a doctor and a lawyer while an FBI agent chases him",
+  "answers": [
+   "Catch Me If You Can"
+  ],
+  "answer_qids": [
+   "Q208108"
+  ]
+ },
+ {
+  "id": "blind-08",
+  "type": "descriptive",
+  "query": "climber trapped alone in a canyon with his arm pinned under a boulder",
+  "answers": [
+   "127 Hours"
+  ],
+  "answer_qids": [
+   "Q174371"
+  ]
+ },
+ {
+  "id": "blind-09",
+  "type": "descriptive",
+  "query": "rat who dreams of cooking secretly controls a clumsy kitchen boy in a Paris restaurant",
+  "answers": [
+   "Ratatouille (film)"
+  ],
+  "answer_qids": [
+   "Q170035"
+  ]
+ },
+ {
+  "id": "blind-10",
+  "type": "descriptive",
+  "query": "teenage boy stuck on a lifeboat in the Pacific with a Bengal tiger",
+  "answers": [
+   "Life of Pi (film)"
+  ],
+  "answer_qids": [
+   "Q152780"
+  ]
+ },
+ {
+  "id": "blind-11",
+  "type": "descriptive",
+  "query": "scientists discover a comet will wipe out earth and nobody in power takes them seriously",
+  "answers": [
+   "Don't Look Up"
+  ],
+  "answer_qids": [
+   "Q100361490"
+  ]
+ },
+ {
+  "id": "blind-12",
+  "type": "descriptive",
+  "query": "young getaway driver plays music nonstop to drown out his tinnitus",
+  "answers": [
+   "Baby Driver"
+  ],
+  "answer_qids": [
+   "Q23016644"
+  ]
+ },
+ {
+  "id": "blind-13",
+  "type": "descriptive",
+  "query": "girl's parents get turned into pigs and she has to work at a bathhouse for spirits",
+  "answers": [
+   "Spirited Away"
+  ],
+  "answer_qids": [
+   "Q155653"
+  ]
+ },
+ {
+  "id": "blind-14",
+  "type": "descriptive",
+  "query": "giant man-eating shark terrorizes a beach town and the police chief goes after it",
+  "answers": [
+   "Jaws (film)"
+  ],
+  "answer_qids": [
+   "Q189505"
+  ]
+ },
+ {
+  "id": "blind-15",
+  "type": "descriptive",
+  "query": "cranky widower keeps trying to kill himself but his new neighbors keep interrupting",
+  "answers": [
+   "A Man Called Otto",
+   "A Man Called Ove (film)"
+  ],
+  "answer_qids": [
+   "Q111608782",
+   "Q21935502"
+  ]
+ },
+ {
+  "id": "blind-16",
+  "type": "descriptive",
+  "query": "mute cleaning lady falls in love with an amphibian man held in a secret government lab",
+  "answers": [
+   "The Shape of Water"
+  ],
+  "answer_qids": [
+   "Q26698156"
+  ]
+ },
+ {
+  "id": "blind-17",
+  "type": "descriptive",
+  "query": "lonely writer falls in love with the AI voice of his computer's operating system",
+  "answers": [
+   "Her (2013 film)"
+  ],
+  "answer_qids": [
+   "Q788822"
+  ]
+ },
+ {
+  "id": "blind-18",
+  "type": "descriptive",
+  "query": "toys come to life when nobody is watching and a cowboy doll gets jealous of a new space toy",
+  "answers": [
+   "Toy Story"
+  ],
+  "answer_qids": [
+   "Q171048"
+  ]
+ },
+ {
+  "id": "blind-19",
+  "type": "descriptive",
+  "query": "poor family cons their way into jobs with a rich household",
+  "answers": [
+   "Parasite (2019 film)"
+  ],
+  "answer_qids": [
+   "Q61448040"
+  ]
+ },
+ {
+  "id": "blind-20",
+  "type": "descriptive",
+  "query": "hotel concierge is framed for murdering a rich old guest and escapes from prison with the lobby boy",
+  "answers": [
+   "The Grand Budapest Hotel"
+  ],
+  "answer_qids": [
+   "Q3521099"
+  ]
+ },
+ {
+  "id": "blind-21",
+  "type": "descriptive",
+  "query": "young jazz drummer pushed to his breaking point by an abusive conductor",
+  "answers": [
+   "Whiplash (2014 film)"
+  ],
+  "answer_qids": [
+   "Q15648198"
+  ]
+ },
+ {
+  "id": "blind-22",
+  "type": "descriptive",
+  "query": "secretary steals money from her boss, runs away and stops at a lonely motel run by a strange young man",
+  "answers": [
+   "Psycho (1960 film)",
+   "Psycho (1998 film)"
+  ],
+  "answer_qids": [
+   "Q163038",
+   "Q979196"
+  ]
+ },
+ {
+  "id": "blind-23",
+  "type": "keyword",
+  "query": "newspaper tycoon whose last word is rosebud",
+  "answers": [
+   "Citizen Kane"
+  ],
+  "answer_qids": [
+   "Q24815"
+  ]
+ },
+ {
+  "id": "blind-24",
+  "type": "keyword",
+  "query": "precogs predict murders before they happen",
+  "answers": [
+   "Minority Report"
+  ],
+  "answer_qids": [
+   "Q244604"
+  ]
+ },
+ {
+  "id": "blind-25",
+  "type": "keyword",
+  "query": "Ripley on the Nostromo",
+  "answers": [
+   "Alien (film)"
+  ],
+  "answer_qids": [
+   "Q103569"
+  ]
+ },
+ {
+  "id": "blind-26",
+  "type": "keyword",
+  "query": "HAL 9000 and the monolith",
+  "answers": [
+   "2001: A Space Odyssey"
+  ],
+  "answer_qids": [
+   "Q103474"
+  ]
+ },
+ {
+  "id": "blind-27",
+  "type": "keyword",
+  "query": "Imperator Furiosa escapes Immortan Joe",
+  "answers": [
+   "Mad Max: Fury Road",
+   "Furiosa: A Mad Max Saga"
+  ],
+  "answer_qids": [
+   "Q1757288",
+   "Q100361125"
+  ]
+ },
+ {
+  "id": "blind-28",
+  "type": "keyword",
+  "query": "Rick's café in Casablanca and the letters of transit",
+  "answers": [
+   "Casablanca (film)"
+  ],
+  "answer_qids": [
+   "Q132689"
+  ]
+ },
+ {
+  "id": "blind-29",
+  "type": "keyword",
+  "query": "Atticus Finch defends a black man in court",
+  "answers": [
+   "To Kill a Mockingbird (film)"
+  ],
+  "answer_qids": [
+   "Q177922"
+  ]
+ },
+ {
+  "id": "blind-30",
+  "type": "keyword",
+  "query": "Hans Gruber takes hostages in Nakatomi Plaza",
+  "answers": [
+   "Die Hard"
+  ],
+  "answer_qids": [
+   "Q105598"
+  ]
+ }
+]

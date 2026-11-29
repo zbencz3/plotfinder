@@ -1,0 +1,12 @@
+{
+  "name": "plotfinder",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test site/tests/*.test.mjs",
+    "parity": "node scripts/parity.mjs"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "4.3.2"
+  }
+}

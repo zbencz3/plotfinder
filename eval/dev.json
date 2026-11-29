@@ -1,0 +1,382 @@
+[
+ {
+  "id": "dev-01",
+  "type": "descriptive",
+  "query": "cop goes undercover in a gang while a gangster's mole works inside the police",
+  "answers": [
+   "The Departed",
+   "Infernal Affairs"
+  ],
+  "answer_qids": [
+   "Q172975",
+   "Q714057"
+  ]
+ },
+ {
+  "id": "dev-02",
+  "type": "descriptive",
+  "query": "heist goes wrong and the crooks suspect one of them is an undercover cop",
+  "answers": [
+   "Reservoir Dogs"
+  ],
+  "answer_qids": [
+   "Q72962"
+  ]
+ },
+ {
+  "id": "dev-03",
+  "type": "descriptive",
+  "query": "child psychologist treats a boy who says he sees dead people",
+  "answers": [
+   "The Sixth Sense"
+  ],
+  "answer_qids": [
+   "Q183063"
+  ]
+ },
+ {
+  "id": "dev-04",
+  "type": "descriptive",
+  "query": "boy hides a stranded alien from the government and helps him get home",
+  "answers": [
+   "E.T. the Extra-Terrestrial"
+  ],
+  "answer_qids": [
+   "Q11621"
+  ]
+ },
+ {
+  "id": "dev-05",
+  "type": "descriptive",
+  "query": "two rival stage magicians in Victorian London sabotage each other's tricks",
+  "answers": [
+   "The Prestige"
+  ],
+  "answer_qids": [
+   "Q46551"
+  ]
+ },
+ {
+  "id": "dev-06",
+  "type": "descriptive",
+  "query": "free black violinist from New York is kidnapped and sold into slavery",
+  "answers": [
+   "12 Years a Slave (film)"
+  ],
+  "answer_qids": [
+   "Q3023357"
+  ]
+ },
+ {
+  "id": "dev-07",
+  "type": "descriptive",
+  "query": "German bounty hunter frees a slave and they set out to rescue his wife from a plantation",
+  "answers": [
+   "Django Unchained"
+  ],
+  "answer_qids": [
+   "Q571032"
+  ]
+ },
+ {
+  "id": "dev-08",
+  "type": "descriptive",
+  "query": "lonely hitman takes in a 12-year-old girl after a corrupt cop kills her family",
+  "answers": [
+   "Léon: The Professional"
+  ],
+  "answer_qids": [
+   "Q484675"
+  ]
+ },
+ {
+  "id": "dev-09",
+  "type": "descriptive",
+  "query": "aging crime boss passes the family business to his reluctant youngest son",
+  "answers": [
+   "The Godfather"
+  ],
+  "answer_qids": [
+   "Q47703"
+  ]
+ },
+ {
+  "id": "dev-10",
+  "type": "descriptive",
+  "query": "family looks after an empty mountain hotel for the winter and the father goes insane",
+  "answers": [
+   "The Shining (film)"
+  ],
+  "answer_qids": [
+   "Q186341"
+  ]
+ },
+ {
+  "id": "dev-11",
+  "type": "descriptive",
+  "query": "teenager goes back in time by accident and has to make his parents fall in love",
+  "answers": [
+   "Back to the Future"
+  ],
+  "answer_qids": [
+   "Q91540"
+  ]
+ },
+ {
+  "id": "dev-12",
+  "type": "descriptive",
+  "query": "thieves sneak into a businessman's dreams to plant an idea",
+  "answers": [
+   "Inception"
+  ],
+  "answer_qids": [
+   "Q25188"
+  ]
+ },
+ {
+  "id": "dev-13",
+  "type": "descriptive",
+  "query": "grumpy old widower ties thousands of balloons to his house and flies off with a boy scout",
+  "answers": [
+   "Up (2009 film)"
+  ],
+  "answer_qids": [
+   "Q174811"
+  ]
+ },
+ {
+  "id": "dev-14",
+  "type": "descriptive",
+  "query": "squad goes behind enemy lines after D-Day to bring one paratrooper home",
+  "answers": [
+   "Saving Private Ryan"
+  ],
+  "answer_qids": [
+   "Q165817"
+  ]
+ },
+ {
+  "id": "dev-15",
+  "type": "descriptive",
+  "query": "insomniac office worker and a soap salesman start secret bare-knuckle brawls",
+  "answers": [
+   "Fight Club"
+  ],
+  "answer_qids": [
+   "Q190050"
+  ]
+ },
+ {
+  "id": "dev-16",
+  "type": "descriptive",
+  "query": "assassin who stopped working is pulled back in when gangsters kill the puppy his late wife gave him",
+  "answers": [
+   "John Wick (film)"
+  ],
+  "answer_qids": [
+   "Q15732802"
+  ]
+ },
+ {
+  "id": "dev-17",
+  "type": "descriptive",
+  "query": "banker wrongly jailed for murdering his wife escapes through a tunnel after decades",
+  "answers": [
+   "The Shawshank Redemption"
+  ],
+  "answer_qids": [
+   "Q172241"
+  ]
+ },
+ {
+  "id": "dev-18",
+  "type": "descriptive",
+  "query": "two women on a weekend road trip become fugitives after one shoots a man",
+  "answers": [
+   "Thelma & Louise"
+  ],
+  "answer_qids": [
+   "Q658041"
+  ]
+ },
+ {
+  "id": "dev-19",
+  "type": "descriptive",
+  "query": "weatherman keeps waking up on the same day over and over",
+  "answers": [
+   "Groundhog Day (film)"
+  ],
+  "answer_qids": [
+   "Q488655"
+  ]
+ },
+ {
+  "id": "dev-20",
+  "type": "descriptive",
+  "query": "hacker learns that humans are grown in pods by machines and reality is a simulation",
+  "answers": [
+   "The Matrix"
+  ],
+  "answer_qids": [
+   "Q83495"
+  ]
+ },
+ {
+  "id": "dev-21",
+  "type": "descriptive",
+  "query": "man who can't form new memories tattoos clues on his body to find his wife's killer",
+  "answers": [
+   "Memento (film)"
+  ],
+  "answer_qids": [
+   "Q190525"
+  ]
+ },
+ {
+  "id": "dev-22",
+  "type": "descriptive",
+  "query": "cloned dinosaurs break loose at an island theme park",
+  "answers": [
+   "Jurassic Park"
+  ],
+  "answer_qids": [
+   "Q167726"
+  ]
+ },
+ {
+  "id": "dev-23",
+  "type": "descriptive",
+  "query": "FBI trainee asks an imprisoned cannibal psychiatrist for help catching a serial killer",
+  "answers": [
+   "The Silence of the Lambs (film)"
+  ],
+  "answer_qids": [
+   "Q133654"
+  ]
+ },
+ {
+  "id": "dev-24",
+  "type": "descriptive",
+  "query": "dog waits at the train station every day for years after his owner dies",
+  "answers": [
+   "Hachi: A Dog's Tale"
+  ],
+  "answer_qids": [
+   "Q59249"
+  ]
+ },
+ {
+  "id": "dev-25",
+  "type": "descriptive",
+  "query": "orphan boy finds out he is a wizard and goes to a magic boarding school",
+  "answers": [
+   "Harry Potter and the Philosopher's Stone (film)"
+  ],
+  "answer_qids": [
+   "Q102438"
+  ]
+ },
+ {
+  "id": "dev-26",
+  "type": "descriptive",
+  "query": "lonely robot cleaning up a garbage-covered earth falls in love",
+  "answers": [
+   "WALL-E"
+  ],
+  "answer_qids": [
+   "Q104905"
+  ]
+ },
+ {
+  "id": "dev-27",
+  "type": "keyword",
+  "query": "vibranium in Wakanda",
+  "answers": [
+   "Black Panther (film)",
+   "Black Panther: Wakanda Forever"
+  ],
+  "answer_qids": [
+   "Q23780734",
+   "Q54860489"
+  ]
+ },
+ {
+  "id": "dev-28",
+  "type": "keyword",
+  "query": "Tony Montana builds a cocaine empire",
+  "answers": [
+   "Scarface (1983 film)"
+  ],
+  "answer_qids": [
+   "Q47075"
+  ]
+ },
+ {
+  "id": "dev-29",
+  "type": "keyword",
+  "query": "Travis Bickle",
+  "answers": [
+   "Taxi Driver"
+  ],
+  "answer_qids": [
+   "Q47221"
+  ]
+ },
+ {
+  "id": "dev-30",
+  "type": "keyword",
+  "query": "the one where everyone is terrified of Keyser Söze",
+  "answers": [
+   "The Usual Suspects"
+  ],
+  "answer_qids": [
+   "Q132351"
+  ]
+ },
+ {
+  "id": "dev-31",
+  "type": "keyword",
+  "query": "Patrick Bateman",
+  "answers": [
+   "American Psycho (film)"
+  ],
+  "answer_qids": [
+   "Q1405126"
+  ]
+ },
+ {
+  "id": "dev-32",
+  "type": "keyword",
+  "query": "cop who hunts down rogue replicants",
+  "answers": [
+   "Blade Runner",
+   "Blade Runner 2049"
+  ],
+  "answer_qids": [
+   "Q184843",
+   "Q21500755"
+  ]
+ },
+ {
+  "id": "dev-33",
+  "type": "keyword",
+  "query": "Inigo Montoya hunts the six-fingered man",
+  "answers": [
+   "The Princess Bride"
+  ],
+  "answer_qids": [
+   "Q506418"
+  ]
+ },
+ {
+  "id": "dev-34",
+  "type": "keyword",
+  "query": "Anton Chigurh and the coin toss",
+  "answers": [
+   "No Country for Old Men"
+  ],
+  "answer_qids": [
+   "Q183081"
+  ]
+ }
+]

@@ -1,0 +1,19 @@
+[project]
+name = "plotfinder"
+version = "0.1.0"
+description = "Keyword vs embeddings vs hybrid retrieval over Wikipedia film plots, evaluated on a blind query set."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "sentence-transformers>=3.0",
+  "faiss-cpu>=1.8",
+  "numpy",
+  "mwparserfromhell>=0.6",
+  "requests",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

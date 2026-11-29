@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plotfinder — find a film by describing its plot</title>
+<meta name="description" content="Keyword, semantic and hybrid search over 5,000 Wikipedia film plots, running entirely in your browser, with a blind evaluation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <p class="kicker">plotfinder · a retrieval experiment</p>
+  <h1>Describe a film.<br><em>Don't name it.</em></h1>
+  <p class="pitch">Search 5,000 Wikipedia film plots by what happens in them. Compare three ways of searching:
+    <b>keyword</b> (BM25), <b>semantic</b> (sentence embeddings) and <b>hybrid</b> (both, fused).
+    Everything runs in your browser. There is no server and no API key.</p>
+</header>
+
+<main>
+<section class="search" aria-label="Search">
+  <form id="form" role="search">
+    <label for="q" class="visually-hidden">Describe the plot</label>
+    <input id="q" name="q" type="search" autocomplete="off" placeholder="heist where the crew betrays each other" enterkeyhint="search">
+    <button type="submit">Search</button>
+  </form>
+  <div class="modes" role="radiogroup" aria-label="Search method">
+    <label><input type="radio" name="mode" value="keyword"><span>Keyword</span></label>
+    <label><input type="radio" name="mode" value="semantic"><span>Semantic</span></label>
+    <label><input type="radio" name="mode" value="hybrid" checked><span>Hybrid</span></label>
+  </div>
+  <p class="examples">Try:
+    <button type="button" class="ex">robot learns to love</button>
+    <button type="button" class="ex">heist where the crew betrays each other</button>
+    <button type="button" class="ex">Hannibal Lecter</button>
+    <button type="button" class="ex">a dream inside a dream</button>
+  </p>
+  <div id="status" class="status" role="status" aria-live="polite">
+    <span id="status-text">Loading the index…</span>
+    <span class="bar"><span id="bar-fill"></span></span>
+  </div>
+  <ol id="results" class="results" aria-live="polite"></ol>
+</section>
+
+<section class="eval" aria-labelledby="eval-h">
+  <h2 id="eval-h">Does it work? Measured, not eyeballed.</h2>
+  <p>I wrote <!-- num:total_queries -->64<!-- /num --> plot descriptions and their correct films before running
+    anything. I froze <!-- num:blind_n -->30<!-- /num --> of them as a blind set and committed their hash first.
+    I tuned only on the other <!-- num:dev_n -->34<!-- /num --> and ran the blind set once.
+    <em>Recall@5</em> is how often the right film is in the top five. <em>MRR</em> rewards ranking it first.</p>
+  <!-- results:table -->
+  <!-- /results:table -->
+  <h3>Where each one fails</h3>
+  <!-- results:failures -->
+  <!-- /results:failures -->
+</section>
+
+<section class="note" aria-labelledby="note-h">
+  <h2 id="note-h">When embeddings help, and when I didn't use them</h2>
+  <p>Embeddings find meaning: “cranky widower” matches “grumpy old man”. Keyword search finds strings, such as a
+    character's name or a rare word. Hybrid search keeps most of both. But “similar” is not always safe. In
+    <a href="https://zbencz3.github.io/groundednote-site/">GroundedNote</a>, drug names are matched exactly,
+    because a near neighbour of a drug is a different drug. In <a href="https://github.com/zbencz3/jog-mcp">jog-mcp</a>,
+    statute text is found by keyword, because law has to stay exact and diffable.</p>
+</section>
+</main>
+
+<footer>
+  <p>Built by Zsolt Bencze · <a href="mailto:zbencz3@protonmail.com">zbencz3@protonmail.com</a> ·
+    <a href="https://github.com/zbencz3/plotfinder">source</a></p>
+  <p class="small">Plot text from <a href="https://en.wikipedia.org/">Wikipedia</a>, licensed
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; each result links to its article.
+    Embedding model <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">all-MiniLM-L6-v2</a>
+    (Apache 2.0), run by <a href="https://huggingface.co/docs/transformers.js">transformers.js</a>.</p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
