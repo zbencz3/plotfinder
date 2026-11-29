@@ -105,3 +105,15 @@ export class Vectors {
     return [...best].sort((x, y) => y[1] - x[1] || x[0] - y[0]).slice(0, k);
   }
 }
+
+// Exact title lookup, separate from the three evaluated methods (which read plot text only).
+// "The Matrix", "matrix" and "the matrix!" all normalise to "matrix".
+export const normalizeTitle = (s) => fold(s).replace(/[^a-z0-9]+/g, " ").trim().replace(/^(the|a|an) /, "");
+
+export function titleMatches(titles, query) {
+  const q = normalizeTitle(query);
+  if (q.length < 2) return [];
+  const out = [];
+  titles.forEach((t, i) => { if (normalizeTitle(t) === q) out.push(i); });
+  return out;
+}

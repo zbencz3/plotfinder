@@ -1,8 +1,9 @@
-import { BM25, Vectors, rrf } from "./search.js";
+import { BM25, Vectors, rrf, titleMatches } from "./search.js";
 import { FilmMap } from "./map.js";
 
 const TRANSFORMERS = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 const $ = (id) => document.getElementById(id);
+const MAP_HINT = "Drag to turn it; scroll, pinch or use + − to zoom; shift-drag or two fingers to pan. Tap a dot for its title.";
 const state = { meta: null, bm25: null, vectors: null, embed: null, manifest: null, modelPct: 0, map: null };
 
 function setStatus(text, pct, ready = false) {
@@ -35,10 +36,13 @@ async function loadIndex() {
   fetchBytes("data/map.bin").then((bin) => {
     const mm = manifest.map;
     state.map = new FilmMap($("map"), bin, meta, mm.labels, (i) => {
-      $("map-cap").textContent = i < 0 ? "Drag to turn it. Tap a dot for its title."
+      $("map-cap").textContent = i < 0 ? MAP_HINT
         : `${state.meta[i].t} (${state.meta[i].y}): ${state.meta[i].s}`;
     });
-    if (state.lastHits) state.map.highlight(state.lastHits);
+    $("zoom-in").onclick = () => state.map.zoomBy(1.6);
+    $("zoom-out").onclick = () => state.map.zoomBy(1 / 1.6);
+    $("zoom-reset").onclick = () => state.map.reset();
+    if (state.lastHits) state.map.highlight(state.lastHits, state.lastTitles || []);
     $("map-note").textContent = `Films with similar plots sit close together. Squashing 384 dimensions into 3 bends `
       + `distances, though: of each film's 10 nearest neighbours, on average ${(mm.knn10_preserved * 10).toFixed(1)} `
       + `stay among its 10 nearest on the map. Clusters are real; exact distances aren't. `
@@ -79,7 +83,9 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
 function render({ hits, label, used }, mode) {
   const list = $("results");
   state.lastHits = hits.map((x) => x[0]);
-  if (state.map) state.map.highlight(state.lastHits);
+  state.lastTitles = titleMatches(state.meta.map((f) => f.t), $("q").value);
+  renderTitleMatch(state.lastTitles);
+  if (state.map) state.map.highlight(state.lastHits, state.lastTitles);
   if (!hits.length) { list.innerHTML = `<li class="empty">No film shares a word with that query. Try Semantic.</li>`; return; }
   list.innerHTML = hits.slice(0, 5).map(([i, s]) => {
     const f = state.meta[i];
@@ -88,6 +94,17 @@ function render({ hits, label, used }, mode) {
       <p class="r-snip">${esc(f.s)}</p></li>`;
   }).join("");
   if (used !== mode) list.insertAdjacentHTML("afterbegin", `<li class="empty">Showing keyword results while the model downloads. They'll switch to ${mode} when it's ready.</li>`);
+}
+
+function renderTitleMatch(ids) {
+  const box = $("title-match");
+  if (!ids.length) { box.innerHTML = ""; return; }
+  const films = ids.map((i) => {
+    const f = state.meta[i];
+    return `<a class="r-title" href="https://en.wikipedia.org/wiki/${encodeURIComponent(f.w)}" target="_blank" rel="noopener">${esc(f.t)}</a> <span class="r-year">${f.y ?? ""}</span>`;
+  }).join(" · ");
+  box.innerHTML = `<span class="tm-kicker">Title match</span><p>${films}</p>
+    <p class="tm-note">An exact title lookup, kept apart from the search below: the three methods read plot text only, and the evaluation measures them on plots.</p>`;
 }
 
 let pending = null;

@@ -41,14 +41,20 @@
     <span id="status-text">Loading the index…</span>
     <span class="bar"><span id="bar-fill"></span></span>
   </div>
+  <div id="title-match" class="title-match" aria-live="polite"></div>
   <ol id="results" class="results" aria-live="polite"></ol>
 </section>
 
 <section class="map" aria-labelledby="map-h">
   <h2 id="map-h">The map: every film, placed by its embedding</h2>
-  <figure>
+  <figure class="map-fig">
+    <div class="map-tools" role="group" aria-label="Map zoom">
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-reset" aria-label="Reset the view">⟲</button>
+    </div>
     <canvas id="map" role="img" aria-label="3D point cloud of 5,000 films placed by plot similarity; search results are highlighted"></canvas>
-    <figcaption><span id="map-cap">Drag to turn it. Tap a dot for its title.</span>
+    <figcaption><span id="map-cap">Drag to turn it; scroll, pinch or use + − to zoom; shift-drag or two fingers to pan. Tap a dot for its title.</span>
       <span id="map-note" class="map-note"></span></figcaption>
   </figure>
 </section>

@@ -69,8 +69,13 @@ build/faiss.index            the same vectors for the offline evaluation
   and JavaScript versions share test fixtures.
 - **Hybrid.** RRF: score = Σ 1/(k + rank) over the two top-100 lists, k = 30.
 - **BM25 parameters.** k1 = 0.9, b = 0.5, chosen on dev.
+- **Title lookup.** The three methods read plot text only, so typing a title such as
+  "pulp fiction" finds nothing when the plot never repeats it. The page adds a separate,
+  clearly labelled exact title match above the results; it is not part of any method and
+  plays no part in the evaluation.
 - **The map.** The 5,000 film vectors projected to 3D with UMAP (cosine, seed 42) and drawn
-  as a rotating point cloud; search results light up on it. The build measures how much the
+  as a rotating point cloud you can turn, zoom and pan; more film names appear as you zoom
+  in, and search results light up on it. The build measures how much the
   projection distorts: the share of each film's 10 nearest neighbours that stay among its 10
   nearest on the map is stored in `site/data/manifest.json` and shown under the map.
 - **Browser parity.** `npm run parity` runs every eval query through the browser code

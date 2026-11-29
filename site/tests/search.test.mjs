@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { tokenize, BM25, rrf, Vectors } from "../js/search.js";
+import { tokenize, BM25, rrf, Vectors, normalizeTitle, titleMatches } from "../js/search.js";
 
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-12, `${a} != ${b}`);
 const DOCS = [["robot", "love", "robot"], ["shark", "beach", "town", "chief"], ["robot", "war"]];
@@ -43,4 +43,16 @@ test("int8 vectors: best passage per film, dequantised by scale", () => {
   const res = v.search(Float32Array.from([0, 1]));
   assert.deepEqual(res.map((x) => x[0]), [1, 0]);
   close(res[0][1], 1);
+});
+
+test("title lookup: exact after folding case, accents, punctuation and a leading article", () => {
+  assert.equal(normalizeTitle("The Matrix"), "matrix");
+  assert.equal(normalizeTitle("Léon: The Professional"), "leon the professional");
+  const titles = ["Pulp Fiction", "Psycho", "Psycho", "The Matrix", "The Matrix Reloaded"];
+  assert.deepEqual(titleMatches(titles, "pulp fiction"), [0]);
+  assert.deepEqual(titleMatches(titles, "psycho"), [1, 2]);
+  assert.deepEqual(titleMatches(titles, "the matrix!"), [3]);   // not the sequel
+  assert.deepEqual(titleMatches(titles, "matrix reloaded"), [4]);
+  assert.deepEqual(titleMatches(titles, "a"), []);
+  assert.deepEqual(titleMatches(titles, "robot learns to love"), []);
 });

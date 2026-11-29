@@ -71,7 +71,7 @@ def export_vectors(ret: Retriever) -> dict:
     return {"count": n, "dim": dim, "scales_offset": n * dim, "owner_offset": n * dim + 4 * n}
 
 
-MAP_LABELS = 24
+MAP_LABELS = 300  # best-known first; the page shows more of them as you zoom in
 
 
 def export_map(ret: Retriever, films: list[dict]) -> dict:

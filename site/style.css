@@ -53,6 +53,10 @@ form button { border: 0; border-left: 2px solid var(--ink); background: var(--in
 .r-year { color: var(--muted); }
 .r-score { margin-left: auto; font: .75rem var(--mono); color: var(--muted); white-space: nowrap; }
 .r-snip { grid-column: 2; margin: .3rem 0 0; font-size: 1rem; color: #3b372f; }
+.title-match:not(:empty) { border: 2px solid var(--ink); background: var(--card); padding: .7rem .9rem; margin: .8rem 0 .2rem; }
+.title-match .tm-kicker { font: 600 .72rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.title-match p { margin: .25rem 0 0; font-size: .95rem; }
+.title-match .tm-note { font-size: .85rem; color: var(--muted); }
 .empty { color: var(--muted); font-style: italic; padding: 1rem 0; }
 
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -70,7 +74,11 @@ td.best { color: var(--accent); font-weight: 600; }
 .fail p { margin: .3rem 0 0; font-size: .98rem; }
 .fail .ranks { font: .78rem var(--mono); color: var(--muted); }
 
-.map figure { margin: 0; }
+.map figure { margin: 0; position: relative; }
+.map-tools { position: absolute; top: .6rem; right: .6rem; display: flex; flex-direction: column; border: 2px solid var(--ink); background: var(--card); z-index: 1; }
+.map-tools button { width: 2.2rem; height: 2.2rem; border: 0; background: none; font: 600 1.1rem var(--mono); color: var(--ink); cursor: pointer; }
+.map-tools button + button { border-top: 2px solid var(--ink); }
+.map-tools button:hover { background: var(--accent); color: var(--accent-ink); }
 #map { display: block; width: 100%; aspect-ratio: 1 / 1; max-height: 34rem; touch-action: none; cursor: grab;
   background: radial-gradient(circle at 50% 45%, var(--card), transparent 70%); border: 1px solid var(--rule); }
 #map:active { cursor: grabbing; }
