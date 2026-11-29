@@ -43,6 +43,6 @@ def test_render_fills_regions():
     out = report.render("<!-- num:blind_n -->x<!-- /num --> <!-- results:failures -->old<!-- /results:failures -->",
                         res, fails, markdown=True)
     assert "<!-- num:blind_n -->4<!-- /num -->" in out
-    assert "Jaws (keyword #1, semantic not in top 100, hybrid #3). because" in out
+    assert "Jaws (blind; keyword #1, semantic not in top 100, hybrid #3). because" in out
     assert "old" not in out
     assert re.search(r"\| Keyword \(BM25\) \| \*\*0\.25\*\*", report.render("<!-- results:table --><!-- /results:table -->", res, fails, True))

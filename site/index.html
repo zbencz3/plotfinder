@@ -46,24 +46,26 @@
 
 <section class="eval" aria-labelledby="eval-h">
   <h2 id="eval-h">Does it work? Measured, not eyeballed.</h2>
-  <p>I wrote <!-- num:total_queries -->64<!-- /num --> plot descriptions and their correct films before running
-    anything. I froze <!-- num:blind_n -->30<!-- /num --> of them as a blind set and committed their hash first.
-    I tuned only on the other <!-- num:dev_n -->34<!-- /num --> and ran the blind set once.
-    <em>Recall@5</em> is how often the right film is in the top five. <em>MRR</em> rewards ranking it first.</p>
+  <p>I wrote <!-- num:total_queries -->64<!-- /num --> plot descriptions with their correct films before
+    running anything, froze <!-- num:blind_n -->30<!-- /num --> as a blind set and committed its hash, tuned on
+    the other <!-- num:dev_n -->34<!-- /num -->, and ran the blind set once. <em>Recall@5</em>: is the right
+    film in the top five? <em>MRR</em> rewards ranking it first.</p>
   <!-- results:table -->
-  <!-- /results:table -->
+<div class=table-wrap><table><caption>Blind results first; the dev set was used for tuning</caption><thead><tr><th scope=col>Method</th><th scope=col>Blind R@5</th><th scope=col>Blind MRR</th><th scope=col>Names R@5</th><th scope=col>Descr. R@5</th><th scope=col>Dev R@5</th><th scope=col>Dev MRR</th></tr></thead><tbody><tr><th scope=row>Keyword (BM25)</th><td>0.87<span class=cell-bar><i style="width:87%"></i></span></td><td>0.77<span class=cell-bar><i style="width:77%"></i></span></td><td class=best>1.00<span class=cell-bar><i style="width:100%"></i></span></td><td>0.82<span class=cell-bar><i style="width:82%"></i></span></td><td>0.88<span class=cell-bar><i style="width:88%"></i></span></td><td>0.80<span class=cell-bar><i style="width:80%"></i></span></td></tr><tr><th scope=row>Semantic (embeddings)</th><td>0.83<span class=cell-bar><i style="width:83%"></i></span></td><td>0.76<span class=cell-bar><i style="width:76%"></i></span></td><td>0.88<span class=cell-bar><i style="width:88%"></i></span></td><td>0.82<span class=cell-bar><i style="width:82%"></i></span></td><td>0.74<span class=cell-bar><i style="width:74%"></i></span></td><td>0.64<span class=cell-bar><i style="width:64%"></i></span></td></tr><tr><th scope=row>Hybrid (RRF)</th><td class=best>0.93<span class=cell-bar><i style="width:93%"></i></span></td><td class=best>0.81<span class=cell-bar><i style="width:81%"></i></span></td><td class=best>1.00<span class=cell-bar><i style="width:100%"></i></span></td><td class=best>0.91<span class=cell-bar><i style="width:91%"></i></span></td><td class=best>0.94<span class=cell-bar><i style="width:94%"></i></span></td><td class=best>0.85<span class=cell-bar><i style="width:85%"></i></span></td></tr></tbody></table></div><p class=table-note>Blind set: 30 queries. Names: the 8 that name a character or a rare word; Descr.: the 22 that only describe the plot. Dev set: 34 queries. Best value in each column is in red.</p>
+<!-- /results:table -->
   <h3>Where each one fails</h3>
   <!-- results:failures -->
-  <!-- /results:failures -->
+<div class=fail><q>woman wakes up from a coma and hunts down the assassins who shot her at her wedding</q> → Kill Bill: Volume 1<p class=ranks>blind query · Keyword #91 · Semantic #1 · Hybrid #4</p><p>The plot says “the Bride”, never wedding or shot: keyword misses the paraphrase.</p></div><div class=fail><q>Inigo Montoya hunts the six-fingered man</q> → The Princess Bride<p class=ranks>dev query · Keyword #1 · Semantic not in top 100 · Hybrid #5</p><p>The name means nothing to the embedding; it appears ten times in the plot.</p></div><div class=fail><q>poor family cons their way into jobs with a rich household</q> → Parasite<p class=ranks>blind query · Keyword #45 · Semantic not in top 100 · Hybrid #93</p><p>Neither method: the plot never says poor, rich or con.</p></div><div class=fail><q>guy slowly realizes his whole life is a reality TV show</q> → The Truman Show<p class=ranks>blind query · Keyword not in top 100 · Semantic #14 · Hybrid #28</p><p>The plot says “television”, not “TV”. With no keyword vote, fusion ranks it below semantic alone.</p></div>
+<!-- /results:failures -->
 </section>
 
 <section class="note" aria-labelledby="note-h">
   <h2 id="note-h">When embeddings help, and when I didn't use them</h2>
-  <p>Embeddings find meaning: “cranky widower” matches “grumpy old man”. Keyword search finds strings, such as a
-    character's name or a rare word. Hybrid search keeps most of both. But “similar” is not always safe. In
-    <a href="https://zbencz3.github.io/groundednote-site/">GroundedNote</a>, drug names are matched exactly,
-    because a near neighbour of a drug is a different drug. In <a href="https://github.com/zbencz3/jog-mcp">jog-mcp</a>,
-    statute text is found by keyword, because law has to stay exact and diffable.</p>
+  <p>Embeddings match meaning: “shot at her wedding” finds a plot that only says “the Bride”. Keyword search matches strings,
+    such as names. Hybrid keeps most of both. But “similar” is not always safe.
+    <a href="https://zbencz3.github.io/groundednote-site/">GroundedNote</a> matches drug names exactly, because
+    a drug's nearest neighbour is a different drug, and <a href="https://github.com/zbencz3/jog-mcp">jog-mcp</a>
+    finds statute text by keyword, because law must stay exact and diffable.</p>
 </section>
 </main>
 
@@ -72,8 +74,8 @@
     <a href="https://github.com/zbencz3/plotfinder">source</a></p>
   <p class="small">Plot text from <a href="https://en.wikipedia.org/">Wikipedia</a>, licensed
     <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; each result links to its article.
-    Embedding model <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">all-MiniLM-L6-v2</a>
-    (Apache 2.0), run by <a href="https://huggingface.co/docs/transformers.js">transformers.js</a>.</p>
+    Embedding model <a href="https://huggingface.co/BAAI/bge-small-en-v1.5">bge-small-en-v1.5</a>
+    (MIT), run by <a href="https://huggingface.co/docs/transformers.js">transformers.js</a>.</p>
 </footer>
 <script type="module" src="js/app.js"></script>
 </body>

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test site/tests/*.test.mjs",
-    "parity": "node scripts/parity.mjs"
+    "parity": "node scripts/parity.mjs && PARITY_DTYPE=fp32 node scripts/parity.mjs"
   },
   "devDependencies": {
     "@huggingface/transformers": "4.3.2"

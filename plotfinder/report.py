@@ -5,7 +5,7 @@
 
 Regions look like <!-- results:table --> … <!-- /results:table --> and
 <!-- num:blind_n -->30<!-- /num -->. Failure examples are picked by hand in
-eval/failures.json (query id + one sentence of explanation); their ranks and the films each
+eval/failures.json (query id, a short line for the site, a fuller one for the README); their ranks and the films each
 method returned come from results.json, so no number on the page is typed by hand.
 """
 import html
@@ -34,7 +34,7 @@ def numbers(res: dict) -> dict[str, str]:
 def columns(res: dict) -> list[tuple[str, str, str, str]]:
     """(header, set, group, metric); group None = all queries of that set."""
     return [("Blind R@5", "blind", None, "recall@5"), ("Blind MRR", "blind", None, "mrr"),
-            ("Blind, names R@5", "blind", "keyword", "recall@5"), ("Blind, descriptions R@5", "blind", "descriptive", "recall@5"),
+            ("Names R@5", "blind", "keyword", "recall@5"), ("Descr. R@5", "blind", "descriptive", "recall@5"),
             ("Dev R@5", "dev", None, "recall@5"), ("Dev MRR", "dev", None, "mrr")]
 
 
@@ -63,11 +63,11 @@ def html_table(res: dict) -> str:
             cells.append(f'<td{" class=best" if best else ""}>{v:.2f}<span class=cell-bar><i style="width:{v * 100:.0f}%"></i></span></td>')
         rows.append(f"<tr><th scope=row>{label}</th>{''.join(cells)}</tr>")
     nb = res["blind"]["by_type"]
-    note = (f"Blind set: {res['blind']['metrics']['keyword']['n']} queries "
-            f"({nb['keyword']['keyword']['n']} name a character or a rare word, {nb['descriptive']['keyword']['n']} only describe the plot). "
+    note = (f"Blind set: {res['blind']['metrics']['keyword']['n']} queries. Names: the {nb['keyword']['keyword']['n']} that name a "
+            f"character or a rare word; Descr.: the {nb['descriptive']['keyword']['n']} that only describe the plot. "
             f"Dev set: {res['dev']['metrics']['keyword']['n']} queries. Best value in each column is in red.")
-    return (f"<table><caption>Blind results first; the dev set was used for tuning</caption>"
-            f"<thead><tr><th scope=col>Method</th>{head}</tr></thead><tbody>{''.join(rows)}</tbody></table>"
+    return (f"<div class=table-wrap><table><caption>Blind results first; the dev set was used for tuning</caption>"
+            f"<thead><tr><th scope=col>Method</th>{head}</tr></thead><tbody>{''.join(rows)}</tbody></table></div>"
             f"<p class=table-note>{note}</p>")
 
 
@@ -89,9 +89,9 @@ def html_failures(res: dict, fails: list[dict]) -> str:
     out = []
     for f in fails:
         r = q[f["id"]]
-        ranks = " · ".join(f"{label.split()[0]} {rank_text(r['rank'][m])}" for m, label in METHODS)
+        ranks = f"{r['id'].split('-')[0]} query · " + " · ".join(f"{label.split()[0]} {rank_text(r['rank'][m])}" for m, label in METHODS)
         out.append(f'<div class=fail><q>{html.escape(r["query"])}</q> → {html.escape(", ".join(display(a) for a in r["answers"]))}'
-                   f"<p class=ranks>{ranks}</p><p>{html.escape(f['why'])}</p></div>")
+                   f"<p class=ranks>{ranks}</p><p>{html.escape(f['short'])}</p></div>")
     return "".join(out)
 
 
@@ -101,7 +101,7 @@ def md_failures(res: dict, fails: list[dict]) -> str:
     for f in fails:
         r = q[f["id"]]
         ranks = ", ".join(f"{label.split()[0].lower()} {rank_text(r['rank'][m])}" for m, label in METHODS)
-        out.append(f"- *\"{r['query']}\"* → {', '.join(display(a) for a in r['answers'])} ({ranks}). {f['why']}")
+        out.append(f"- *\"{r['query']}\"* → {', '.join(display(a) for a in r['answers'])} ({r['id'].split('-')[0]}; {ranks}). {f['why']}")
     return "\n".join(out)
 
 
@@ -109,10 +109,33 @@ def display(title: str) -> str:
     return re.sub(r" \((?:\d{4} )?(?:[\w-]+ )?film\)$", "", title)
 
 
+def md_parity() -> str:
+    path = ROOT / "eval" / "parity.json"
+    if not path.exists():
+        return "(run `make parity`)"
+    par = json.loads(path.read_text())["blind"]
+    cells = "; ".join(f"{label.split()[0].lower()} {par[m]['recall@5']:.2f} / {par[m]['mrr']:.2f} "
+                      f"(reported {par[m]['python_recall5']:.2f} / {par[m]['python_mrr']:.2f})" for m, label in METHODS)
+    same = ", ".join(f"{label.split()[0].lower()} {par[m]['identical_top5']}" for m, label in METHODS)
+    text = (f"In the browser, with the int8 model the page actually loads, blind recall@5 / MRR are: {cells}. "
+            f"Identical top-5 lists to the Python run: {same}.")
+    fp32_path = ROOT / "eval" / "parity_fp32.json"
+    if fp32_path.exists():
+        fp = json.loads(fp32_path.read_text())["blind"]
+        fp_same = ", ".join(f"{label.split()[0].lower()} {fp[m]['identical_top5']}" for m, label in METHODS)
+        text += f" With the full-precision ONNX model in the same JavaScript: {fp_same}"
+        if all(len(set(fp[m]["identical_top5"].split("/"))) == 1 for m, _ in METHODS):
+            text += ", so the gap comes from quantizing the model, not from the JavaScript port"
+        text += " ([eval/parity_fp32.json](eval/parity_fp32.json))."
+    return text
+
+
 def render(text: str, res: dict, fails: list[dict], markdown: bool) -> str:
-    blocks = {"table": md_table(res) if markdown else html_table(res),
+    blocks = {"parity": md_parity() if markdown else "","table": md_table(res) if markdown else html_table(res),
               "failures": md_failures(res, fails) if markdown else html_failures(res, fails)}
     for name, body in blocks.items():
+        if not body:
+            continue
         text = re.sub(rf"(<!-- results:{name} -->)(.*?)(<!-- /results:{name} -->)",
                       lambda m: f"{m[1]}\n{body}\n{m[3]}", text, flags=re.S)
     for name, val in numbers(res).items():

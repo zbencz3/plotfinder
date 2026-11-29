@@ -1,0 +1,22 @@
+[
+ {
+  "id": "blind-04",
+  "why": "Keyword misses a paraphrase. The plot calls her “the Bride” and never says wedding, shot, hunt or wakes, so BM25 has little more than “coma” and “assassin”. The embedding gets the meaning and ranks it first; fusion still drags it to #4 because the keyword list put it at #91.",
+  "short": "The plot says “the Bride”, never wedding or shot: keyword misses the paraphrase."
+ },
+ {
+  "id": "dev-33",
+  "why": "Embeddings miss a rare name. “Inigo Montoya” appears ten times in the plot, so BM25 ranks the film first; to the embedding model the name carries no meaning, and the film is not in its top 100 at all.",
+  "short": "The name means nothing to the embedding; it appears ten times in the plot."
+ },
+ {
+  "id": "blind-19",
+  "why": "Both miss. The plot never says poor, rich or con; it narrates the particular jobs (a tutor, a housekeeper). The embedding of its opening ranks other family dramas such as A Separation and Shoplifters higher.",
+  "short": "Neither method: the plot never says poor, rich or con."
+ },
+ {
+  "id": "blind-05",
+  "why": "Fusion is not always better than its best input. The plot says “television”, never “TV”, and BM25 ranks it 103rd, just outside the 100 it passes on. The embedding gets close (#14), but with no keyword vote the fused rank falls to #28.",
+  "short": "The plot says “television”, not “TV”. With no keyword vote, fusion ranks it below semantic alone."
+ }
+]
